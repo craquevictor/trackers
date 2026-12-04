@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majora's Mask 100% Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#181232;
+  --night-2:#211946;
+  --night-3:#2b2257;
+  --line:#3b3070;
+  --moon:#f2b84b;
+  --moon-deep:#c98a1f;
+  --text:#efe4cc;
+  --mute:#a99fc6;
+  --rose:#e0708f;
+  --radius-s:6px;
+  --radius-m:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--night);color:var(--text);font:400 16px/1.55 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--moon);outline-offset:2px;border-radius:4px}
+a{color:var(--moon)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:40px 24px 96px;
+  background:
+    radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 64%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 18%,#fff9 50%,transparent 51%),
+    radial-gradient(1px 1px at 58% 42%,#fff5 50%,transparent 51%),
+    radial-gradient(1px 1px at 8% 78%,#fff5 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 36% 38%,#fff7 50%,transparent 51%),
+    radial-gradient(1px 1px at 52% 80%,#fff4 50%,transparent 51%),
+    linear-gradient(180deg,#0f0a24 0%,#1f1545 70%,#2a1b4e 100%);
+}
+.hero.dawn .town path,.hero.dawn .town circle{fill:#120c27}
+.hero.dawn{background:linear-gradient(180deg,#3b2a6b 0%,#a2577a 55%,#f0a65c 100%)}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:end;position:relative;z-index:2}
+.kicker{font-family:"Sora",sans-serif;font-size:16px;color:var(--mute);margin:0 0 4px}
+.hero.dawn .kicker{color:#fbe3c6}
+h1.day{font-family:"Sora",sans-serif;font-weight:700;font-size:clamp(40px,6.2vw,74px);line-height:1;margin:0;letter-spacing:-.035em}
+h1.day span{display:block}
+h1.day .of{font-weight:400;font-size:.36em;letter-spacing:0;color:var(--mute);margin:.35em 0 .25em}
+.hero.dawn h1.day .of{color:#fbe3c6}
+.hours{margin:18px 0 0;font-size:19px;color:var(--text)}
+.hours strong{color:var(--moon);font-weight:700}
+.hero.dawn .hours strong{color:#fff}
+.sky{position:relative;height:250px}
+.moon{position:absolute;right:8%;width:170px;height:170px;transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity 1s}
+.sun{position:absolute;right:12%;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fff3c9 0%,#ffcf7a 45%,#ffb04f00 70%);opacity:0;transition:opacity 1.2s}
+.hero.dawn .moon{opacity:0}
+.hero.dawn .sun{opacity:1}
+.town{position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none}
+.town svg{width:100%;height:100%;display:block}
+
+.clock-band{background:#120c27;padding:6px 24px 18px}
+.clock{max-width:1180px;margin:0 auto}
+.clock-track{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dayseg{position:relative;height:16px;border-radius:3px;background:#ffffff14;overflow:hidden}
+.dayseg i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--moon-deep),var(--moon));transition:width .8s cubic-bezier(.4,0,.2,1)}
+.dayseg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/24 - 1px),#18123266 calc(100%/24 - 1px) calc(100%/24))}
+.clock-labels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;font-size:14px;color:var(--mute)}
+
+/* ---------- Toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:#181232ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar-inner{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--night-2);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{flex:1;background:none;border:0;color:var(--text);font:inherit;padding:8px 0;min-width:0}
+.search input::placeholder{color:var(--mute)}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--moon)}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;color:var(--mute);user-select:none}
+.toggle input{accent-color:var(--moon);width:16px;height:16px}
+.sync{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;margin-left:auto}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.sync.cloud::before{background:#7fcf8f}
+.sync.local::before{background:var(--moon)}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute);cursor:pointer}
+.ghost:hover{color:var(--text);border-color:var(--mute)}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1180px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:240px 1fr;gap:40px}
+nav.index{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto}
+nav.index ol{list-style:none;margin:0;padding:0}
+nav.index button{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:var(--radius-s);cursor:pointer}
+nav.index button:hover{background:var(--night-2)}
+nav.index .n{font-size:16px}
+nav.index .c{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;align-self:center}
+nav.index .bar{grid-column:1/-1;height:3px;border-radius:2px;background:#ffffff12;overflow:hidden}
+nav.index .bar i{display:block;height:100%;width:0;background:var(--moon);transition:width .5s}
+nav.index button.full .n{color:var(--moon)}
+
+/* ---------- Sections ---------- */
+section.cat{margin:0 0 36px;scroll-margin-top:80px}
+.cat-head{display:flex;align-items:baseline;gap:14px;width:100%;background:none;border:0;padding:0 0 10px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}
+.cat-head h2{font-family:"Sora",sans-serif;font-weight:600;letter-spacing:-.02em;font-size:28px;line-height:1.1;margin:0;flex:1}
+.cat-head .count{font-variant-numeric:tabular-nums;color:var(--mute);font-size:16px}
+.cat-head .count b{color:var(--text);font-weight:700}
+.cat.full .cat-head .count b{color:var(--moon)}
+.cat-head .chev{width:14px;height:14px;transition:transform .25s;color:var(--mute);flex:none;align-self:center}
+.cat.collapsed .chev{transform:rotate(-90deg)}
+.cat.collapsed .cat-body{display:none}
+.cat-intro{color:var(--mute);font-size:15px;margin:10px 0 0;max-width:70ch}
+.group h3{font-family:"Sora",sans-serif;font-weight:600;font-size:16px;color:var(--mute);margin:20px 0 4px;display:flex;gap:10px;align-items:baseline}
+.group h3 small{font-family:"Figtree",sans-serif;font-weight:400;font-size:14px;font-variant-numeric:tabular-nums}
+ul.items{list-style:none;margin:0;padding:0}
+li.item{display:grid;grid-template-columns:30px 1fr auto;gap:2px 12px;align-items:start;padding:10px 8px;border-bottom:1px solid #ffffff0d;border-radius:var(--radius-s);cursor:pointer}
+li.item:hover{background:#ffffff08}
+li.item .box{grid-row:1/span 2;width:24px;height:24px;margin-top:1px;border-radius:50%;border:2px solid var(--line);background:none;padding:0;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+li.item .box svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+li.item.done .box{background:var(--moon);border-color:var(--moon)}
+li.item.done .box svg{opacity:1;transform:none}
+li.item .t{font-weight:600;font-size:16px;line-height:1.35}
+li.item .note{grid-column:2/-1;color:var(--mute);font-size:15px;line-height:1.45;max-width:72ch}
+li.item.done .t{color:var(--mute)}
+li.item.done .note{opacity:.7}
+li.item.counter{cursor:default}
+.stepper{display:flex;align-items:center;gap:6px;grid-row:1;grid-column:3}
+.stepper button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--night-2);cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center}
+.stepper button:hover{border-color:var(--moon)}
+.stepper button:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+.stepper output{min-width:56px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}
+.stepper output b{font-size:17px}
+.pips{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pips i{width:10px;height:10px;border-radius:50%;background:#ffffff14;transition:background .2s}
+.pips i.on{background:var(--moon)}
+li.item .ring{grid-row:1/span 2;width:24px;height:24px;margin-top:1px}
+.subs{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--night-2);color:var(--mute);font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pill svg{width:12px;height:12px;opacity:.35}
+.pill:hover{border-color:var(--mute);color:var(--text)}
+.pill.on{background:var(--moon);border-color:var(--moon);color:#181232;font-weight:700}
+.pill.on svg{opacity:1}
+li.hidden,.group.hidden,section.cat.hidden{display:none}
+.empty{display:none;color:var(--mute);padding:40px 0;font-size:18px}
+.empty.show{display:block}
+
+.aside{border:1px solid var(--line);border-radius:var(--radius-m);padding:18px 22px;margin-top:12px;background:var(--night-2)}
+.aside ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.aside li{margin:4px 0}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--mute);font-size:14px}
+
+/* ---------- Dialog ---------- */
+.scrim{position:fixed;inset:0;background:#0a0618b3;display:none;place-items:center;z-index:50;padding:20px}
+.scrim.open{display:grid}
+.dialog{background:var(--night-2);border:1px solid var(--line);border-radius:var(--radius-m);padding:24px;max-width:400px}
+.dialog h2{font-family:"Sora",sans-serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.dialog p{margin:0 0 18px;color:var(--mute)}
+.dialog .row{display:flex;gap:10px;justify-content:flex-end}
+.btn{border-radius:999px;padding:8px 18px;border:1px solid var(--line);background:none;cursor:pointer}
+.btn.danger{background:var(--rose);border-color:var(--rose);color:#1a0d1d;font-weight:700}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr}
+  .sky{position:absolute;inset:0;height:auto;opacity:.55;pointer-events:none}
+  .moon{right:-20px;top:-10px;width:140px;height:140px}
+  .layout{grid-template-columns:1fr;gap:16px}
+  nav.index{position:static;max-height:none;overflow-x:auto;margin:0 -24px;padding:0 24px}
+  nav.index ol{display:flex;gap:6px;width:max-content}
+  nav.index button{width:auto;min-width:130px;background:var(--night-2)}
+  .sync{margin-left:0;flex-basis:100%}
+}
+@media (max-width:520px){
+  .hero{padding-top:28px}
+  .cat-head h2{font-size:24px}
+  li.item{grid-template-columns:28px 1fr;}
+  .stepper{grid-row:auto;grid-column:2;margin-top:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="kicker">Majora's Mask, 100% completion</p>
+      <h1 class="day" id="dayTitle"><span>Dawn</span><span class="of">of the</span><span>First Day</span></h1>
+      <p class="hours" id="hoursLine"><strong>72 hours</strong> remain</p>
+    </div>
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="moon" id="moon" viewBox="0 0 200 200">
+        <defs>
+          <radialGradient id="mg" cx="40%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#ffe2a0"/>
+            <stop offset=".6" stop-color="#e9a94a"/>
+            <stop offset="1" stop-color="#9b5f22"/>
+          </radialGradient>
+          <radialGradient id="glow" r="50%">
+            <stop offset=".6" stop-color="#f2b84b55"/>
+            <stop offset="1" stop-color="#f2b84b00"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="url(#glow)"/>
+        <circle cx="100" cy="100" r="68" fill="url(#mg)"/>
+        <g fill="#9b5f2255">
+          <circle cx="76" cy="84" r="11"/><circle cx="122" cy="72" r="7"/>
+          <circle cx="118" cy="124" r="14"/><circle cx="82" cy="128" r="6"/>
+          <circle cx="142" cy="102" r="5"/><circle cx="98" cy="104" r="4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="town" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+      <path fill="#120c27" d="M0 90V62h40v-14l18-14 18 14v10h30V40h26v22h22l14-18 14 18h40V50l22-16 22 16v12h50V30h20V60h40l16-12 16 12h30V44h40v18h30l20-20 20 20h40V22l10-12 10 12v14h14v26h40V48l20-14 20 14v14h40V58h30l18-18 18 18h44V46h30v16h40l20-12 20 12h30V38h28v24h40l16-16 16 16h40V52l24-16 24 16v10h40v28z"/>
+      <path fill="#120c27" d="M574 62V10h40v52z"/>
+      <path fill="#120c27" d="M566 12l28-12 28 12z"/>
+      <circle cx="594" cy="30" r="9" fill="#2a1d55"/>
+    </svg>
+  </div>
+</header>
+<div class="clock-band">
+<div class="clock" aria-label="Completion clock">
+    <div class="clock-track">
+      <div class="dayseg"><i id="seg0"></i></div>
+      <div class="dayseg"><i id="seg1"></i></div>
+      <div class="dayseg"><i id="seg2"></i></div>
+    </div>
+    <div class="clock-labels"><span>First Day</span><span>Second Day</span><span>Final Day</span></div>
+  </div>
+
+</div>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--mute)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search items, places, characters" aria-label="Search the checklist">
+    </label>
+    <label class="toggle"><input type="checkbox" id="hideDone"> Hide completed</label>
+    <button class="ghost" id="collapseAll" type="button">Collapse all</button>
+    <span class="sync" id="sync">Saved in this browser</span>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="index" aria-label="Categories"><ol id="nav"></ol></nav>
+  <main id="main">
+    <p class="empty" id="empty">Nothing matches that search. Try a place, like "Ikana", or a character, like "Anju".</p>
+  </main>
+</div>
+
+<footer>
+  <p>Checklist adapted from <a href="https://zeldacentral.com/games/majoras-mask/100-completion-checklist">Zelda Central's 100% completion checklist</a>. <button class="ghost" id="resetBtn" type="button" style="margin-left:8px">Reset all progress</button></p>
+</footer>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="dialog">
+    <h2 id="dlgTitle">Return to the First Day?</h2>
+    <p>This clears every checkmark and counter. It can't be undone.</p>
+    <div class="row">
+      <button class="btn" id="dlgCancel" type="button">Keep progress</button>
+      <button class="btn danger" id="dlgOk" type="button">Clear everything</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== Checklist data ===================== */
+const KEYS=p=>[[p+"-map","Map"],[p+"-cmp","Compass"],[p+"-key","Boss Key"]];
+const DATA = [
+{ id:"story", name:"Story & dungeons", groups:[{ items:[
+  ["s-wf","Woodfall Temple","Find the Hero's Bow and defeat Odolwa. Earns a Heart Container, Odolwa's Remains and the Oath to Order; carry the Deku Princess home afterwards.",0,KEYS("s-wf")],
+  ["s-sh","Snowhead Temple","Find the Fire Arrows and defeat Goht. Earns a Heart Container and Goht's Remains.",0,KEYS("s-sh")],
+  ["s-gb","Great Bay Temple","Find the Ice Arrows and defeat Gyorg. Earns a Heart Container and Gyorg's Remains.",0,KEYS("s-gb")],
+  ["s-st","Stone Tower Temple","Find the Light Arrows and defeat Twinmold. Earns a Heart Container, Twinmold's Remains and the Giant's Mask.",0,KEYS("s-st")],
+  ["s-well","Beneath the Well","Optional mini-dungeon in Ikana. The final chest holds the Mirror Shield."],
+  ["s-castle","Ancient Castle of Ikana","Optional mini-dungeon. Defeat Igos du Ikana to learn the Elegy of Emptiness."],
+  ["s-majora","Defeat Majora","On the Moon, with all four Boss Remains and the Oath to Order, on the final night."]
+]}]},
+
+{ id:"masks", name:"Masks", intro:"24 in all: 4 transformation masks and 20 others. The Fierce Deity's Mask needs the other 20 plus all four Moon trials.", groups:[
+ { name:"Transformation masks", items:[
+  ["m-deku","Deku Mask","From the Happy Mask Salesman, after the first Song of Time reset."],
+  ["m-goron","Goron Mask","Play the Song of Healing for Darmani's ghost in the Mountain Village graveyard. Needs the Lens of Truth."],
+  ["m-zora","Zora Mask","Play the Song of Healing for Mikau on Great Bay Coast. Needs Epona."],
+  ["m-fierce","Fierce Deity's Mask","On the Moon, after collecting the other 20 masks and finishing all four trials."]
+ ]},
+ { name:"Other masks", items:[
+  ["m-gf","Great Fairy's Mask","Return the Clock Town Stray Fairy to the North Clock Town fountain as Hylian Link."],
+  ["m-kafei","Kafei's Mask","Madame Aroma in the Mayor's Residence, Day 1 or 2 from 10 AM."],
+  ["m-bremen","Bremen Mask","Guru-Guru in the Laundry Pool, Night 1 or 2."],
+  ["m-blast","Blast Mask","Stop Sakon with your sword in North Clock Town on Night 1, around midnight."],
+  ["m-kamaro","Kamaro's Mask","Play the Song of Healing for Kamaro in Termina Field, midnight to 6 AM."],
+  ["m-bunny","Bunny Hood","Raise 10 chicks at the Romani Ranch Cucco Shack with the Bremen Mask, then talk to Grog."],
+  ["m-scents","Mask of Scents","Win the Deku Butler's race after defeating Odolwa and returning the Deku Princess, in the same cycle."],
+  ["m-truth","Mask of Truth","Collect all 30 Gold Skulltula spirits in the Swamp Spider House."],
+  ["m-keaton","Keaton Mask","The Curiosity Shop owner at Kafei's hideout, Final Day at 1 PM."],
+  ["m-postman","Postman's Hat","Hand the Special Delivery to Mama to the Postman, Final Day from 6 PM."],
+  ["m-gero","Don Gero's Mask","As Goron Link, play the Goron Lullaby for the Elder's son, then give Rock Sirloin to the hungry Goron in Mountain Village."],
+  ["m-romani","Romani's Mask","Escort Cremia's milk cart, Day 2 at 6 PM."],
+  ["m-circus","Circus Leader's Mask","Join the Milk Bar sound check in all four forms, Night 1 or 2. Needs Romani's Mask to get in."],
+  ["m-garo","Garo's Mask","Beat the Gorman Brothers' race on Epona at Gorman Track during the day (10 rupees)."],
+  ["m-stone","Stone Mask","Give a Red or Blue Potion to the invisible soldier Shiro on the Road to Ikana. Find him with the Lens of Truth."],
+  ["m-allnight","All-Night Mask","Buy it at the Curiosity Shop for 500 rupees, Final Day after 10 PM."],
+  ["m-captain","Captain's Hat","Defeat Captain Keeta in Ikana Graveyard after waking him with the Sonata of Awakening."],
+  ["m-gibdo","Gibdo Mask","Play the Song of Healing for the bandaged man in the Music Box House, after bringing the Song of Storms to Spring Water Cave."],
+  ["m-couple","Couple's Mask","Reunite Anju and Kafei at the Stock Pot Inn, around 4:30 AM on the Final Day."],
+  ["m-giant","Giant's Mask","Inside Stone Tower Temple, after the second Eyegore."]
+ ]}
+]},
+
+{ id:"hearts", name:"Pieces of Heart", intro:"52 pieces make 13 Heart Containers. The five marked as part of the title deed chain come from trading deeds between Business Scrubs (Land → Swamp → Mountain → Ocean, then a Huge Rupee in Ikana), all in one cycle, with the Deku Mask to fly from each scrub's flower.", groups:[
+ { name:"Clock Town", items:[
+  ["h-ct1","Clock Tower balcony","Title deed chain: fly from the Deku flower in South Clock Town."],
+  ["h-ct2","Post Office counting game","The Postman's ten-second game. The Bunny Hood shows the timer."],
+  ["h-ct3","Stock Pot Inn restroom","Give the hand in the toilet a piece of paper at midnight."],
+  ["h-ct4","Deku Scrub Playground","Win the Deku game on all three days of one cycle."],
+  ["h-ct5","North Clock Town tree","Sits atop the tree near the playground."],
+  ["h-ct6","Swordsman's School","Score 30 on the expert course."],
+  ["h-ct7","Rosa Sisters","Teach them Kamaro's dance in West Clock Town at night."],
+  ["h-ct8","Mailbox","Check any mailbox while wearing the Postman's Hat."],
+  ["h-ct9","Town Shooting Gallery","Perfect score."],
+  ["h-ct10","Honey & Darling","Win their game on all three days of one cycle."],
+  ["h-ct11","Treasure Chest Shop","Reach the prize chest as Goron Link."],
+  ["h-ct12","Anju's Grandmother: Carnival of Time","Answer her quiz correctly after hearing the story. The All-Night Mask keeps you awake."],
+  ["h-ct13","Anju's Grandmother: Four Giants","The second story and quiz."],
+  ["h-ct14","Mayor's meeting","Wear the Couple's Mask in the Mayor's office."],
+  ["h-ct15","Bank","Deposit 5,000 rupees in total."],
+  ["h-ct16","Keaton Quiz","Answer all five questions."]
+ ]},
+ { name:"Termina Field", items:[
+  ["h-tf1","Business Scrub near the Astral Observatory","Grow a Magic Bean with the Song of Storms to reach him; 150 rupees, or 100 on the second offer."],
+  ["h-tf2","Peahat Grotto","Defeat the giant Peahat."],
+  ["h-tf3","Dodongo Grotto","Defeat the Dodongos inside."],
+  ["h-tf4","Water Grotto","Dive to the bottom as Zora Link."],
+  ["h-tf5","Gossip Stone Grottoes","Light up the stones across the four Gossip Stone grottoes."]
+ ]},
+ { name:"Romani Ranch", items:[
+  ["h-rr1","Doggy Racetrack","Spot a winner with the Mask of Truth and win big."]
+ ]},
+ { name:"Southern Swamp, Deku Palace & Woodfall", items:[
+  ["h-sw1","Tree on the Road to Southern Swamp"],
+  ["h-sw2","Swamp Tourist Center roof","Title deed chain."],
+  ["h-sw3","Pictograph Contest","Bring a pictograph to the Swamp Tourist Center contest."],
+  ["h-sw4","Koume's boat cruise","Win the archery game during the cruise."],
+  ["h-sw5","Swamp Shooting Gallery","Score 2,180 or more."],
+  ["h-sw6","Deku Palace garden"],
+  ["h-sw7","Woodfall flower circuit chest","Hop the Deku flowers near the temple entrance."]
+ ]},
+ { name:"Snowhead & Mountain Village", items:[
+  ["h-sn1","Goron Village Business Scrub","Title deed chain."],
+  ["h-sn2","Goron Village lake chest","Reachable once the lake thaws."],
+  ["h-sn3","Invisible ice platforms","Reveal them with the Lens of Truth."],
+  ["h-sn4","Frog Choir","Gather all five frogs (see the Frog Choir list) and visit Mountain Village in spring."]
+ ]},
+ { name:"Great Bay", items:[
+  ["h-gb1","Marine Research Lab aquarium","Feed the fish until one is left."],
+  ["h-gb2","Zora Cape waterfall basin"],
+  ["h-gb3","Beaver race rematch","Beat the Beaver Brothers' second race."],
+  ["h-gb4","Zora Hall jam session"],
+  ["h-gb5","Lulu's room Business Scrub","Title deed chain."],
+  ["h-gb6","Pirates' Fortress cage"],
+  ["h-gb7","Pinnacle Rock seahorse","Return the seahorse to its partner."],
+  ["h-gb8","Scarecrow platform","Hookshot up using the Scarecrow's Song."],
+  ["h-gb9","Oceanside Spider House skull masks","Shoot the masks in the right colour order."],
+  ["h-gb10","Fisherman's jumping game","On Great Bay Coast."]
+ ]},
+ { name:"Ikana", items:[
+  ["h-ik1","Ikana Graveyard grave, Night 2","Defeat the Iron Knuckle. Needs the Lens of Truth and bombs."],
+  ["h-ik2","Business Scrub near Sakon's Hideout","Title deed chain."],
+  ["h-ik3","Spirit House","Beat the Poe sisters."],
+  ["h-ik4","Ancient Castle pillar"],
+  ["h-ik5","Secret Shrine","Defeat every miniboss inside."]
+ ]},
+ { name:"The Moon", items:[
+  ["h-mo1","Deku trial"],["h-mo2","Goron trial"],["h-mo3","Zora trial"],["h-mo4","Link trial"]
+ ]}
+]},
+
+{ id:"fairies", name:"Stray Fairies", intro:"61 in total. Returning each set to its Great Fairy earns an upgrade.", groups:[{ items:[
+  ["f-ct","Clock Town fairy","Return it to the North Clock Town fountain in both forms: Deku Link gains Magic Power, Link gets the Great Fairy's Mask.",0,[["f-ct-deku","Deku Link: Magic Power"],["f-ct-link","Link: Great Fairy's Mask"]]],
+  ["f-wf","Woodfall Temple","Reward: Spin Attack.",15],
+  ["f-sh","Snowhead Temple","Reward: doubled magic meter.",15],
+  ["f-gb","Great Bay Temple","Reward: Double Defense.",15],
+  ["f-st","Stone Tower Temple","Reward: the Great Fairy's Sword.",15]
+]}]},
+
+{ id:"skulls", name:"Gold Skulltulas", intro:"60 spirits, 30 in each Spider House.", groups:[{ items:[
+  ["g-swamp","Swamp Spider House","Reward: Mask of Truth.",30],
+  ["g-ocean","Oceanside Spider House","Reward: Giant's Wallet if cleared on the First Day.",30]
+]}]},
+
+{ id:"songs", name:"Ocarina songs", groups:[{ items:[
+  ["o-time","Song of Time","Recovered with the Ocarina atop the Clock Tower."],
+  ["o-heal","Song of Healing","Taught by the Happy Mask Salesman."],
+  ["o-soar","Song of Soaring","Follow Kaepora Gaebora in the Southern Swamp area."],
+  ["o-sonata","Sonata of Awakening","The captured monkey in Deku Palace."],
+  ["o-oath","Oath to Order","From the Giants after defeating Odolwa."],
+  ["o-lullaby","Goron Lullaby","From the Goron Elder and his son."],
+  ["o-epona","Epona's Song","Romani at Romani Ranch, Day 1."],
+  ["o-bossa","New Wave Bossa Nova","Return Lulu's Zora Eggs to the Marine Research Lab."],
+  ["o-storms","Song of Storms","Flat's ghost beneath Ikana Graveyard."],
+  ["o-elegy","Elegy of Emptiness","Defeat Igos du Ikana in the Ancient Castle."],
+  ["o-scare","Scarecrow's Song","Compose your own with the scarecrow."],
+  ["o-inv","Inverted Song of Time","Hinted by the scarecrow."],
+  ["o-double","Song of Double Time","Hinted by the scarecrow."]
+]}]},
+
+{ id:"bottles", name:"Bottles", groups:[{ items:[
+  ["b-1","Red Potion bottle","Kotake, after you find Koume in the Woods of Mystery."],
+  ["b-2","Milk bottle","Romani, for defending the barn on the First Night."],
+  ["b-3","Gold Dust bottle","Win the Goron Race once Snowhead is cleared."],
+  ["b-4","Beaver Brothers bottle","Win both Waterfall Rapids races."],
+  ["b-5","Big Poe bottle","Ikana Graveyard, Final Day night."],
+  ["b-6","Chateau Romani bottle","Madame Aroma, for the Special Delivery to Mama on the Final Day."]
+]}]},
+
+{ id:"gear", name:"Equipment & upgrades", groups:[
+ { name:"Swords & shield", items:[
+  ["e-razor","Razor Sword","Mountain Smithy, 100 rupees."],
+  ["e-gilded","Gilded Sword","Mountain Smithy, with a bottle of Gold Dust."],
+  ["e-gfs","Great Fairy's Sword","Return the 15 Stone Tower Stray Fairies to the Ikana Great Fairy."],
+  ["e-mirror","Mirror Shield","Final chest of Beneath the Well."]
+ ]},
+ { name:"Capacity", items:[
+  ["e-q30","Quiver (30)","Comes with the Hero's Bow."],
+  ["e-q40","Large Quiver (40)","Town Shooting Gallery."],
+  ["e-q50","Largest Quiver (50)","Swamp Shooting Gallery."],
+  ["e-b20","Bomb Bag (20)","Bomb Shop, 50 rupees."],
+  ["e-b30","Big Bomb Bag (30)","Bomb Shop, 90 rupees."],
+  ["e-b40","Biggest Bomb Bag (40)","Goron Village Business Scrub, as Goron Link."],
+  ["e-w200","Adult's Wallet (200)","The Bank, after depositing 200 rupees."],
+  ["e-w500","Giant's Wallet (500)","Oceanside Spider House."]
+ ]},
+ { name:"Items", items:[
+  ["e-hook","Hookshot","Pirates' Fortress."],
+  ["e-lens","Lens of Truth","Goron Village."],
+  ["e-picto","Pictograph Box","Koume, in the Southern Swamp."],
+  ["e-keg","Powder Keg"],
+  ["e-beans","Magic Beans"],
+  ["e-fire","Fire Arrows","Snowhead Temple."],
+  ["e-ice","Ice Arrows","Great Bay Temple."],
+  ["e-light","Light Arrows","Stone Tower Temple."]
+ ]},
+ { name:"Great Fairy gifts", items:[
+  ["e-magic","Magic Power","Clock Town Great Fairy."],
+  ["e-spin","Spin Attack","Woodfall Great Fairy."],
+  ["e-dmagic","Doubled magic meter","Snowhead Great Fairy."],
+  ["e-ddef","Double Defense","Great Bay Great Fairy."]
+ ]}
+]},
+
+{ id:"notebook", name:"Bombers' Notebook", intro:"20 people to help. Each entry fills in as you finish their stories.", groups:[{ items:[
+  ["n-1","Bombers","Win their hide-and-seek as Link to get the notebook."],
+  ["n-2","Anju","Her booking, the letter, and the reunion."],
+  ["n-3","Kafei","The Pendant of Memories and the Sun's Mask."],
+  ["n-4","Curiosity Shop Man","Keaton Mask, Special Delivery to Mama, All-Night Mask."],
+  ["n-5","Old Lady from the Bomb Shop","The Blast Mask."],
+  ["n-6","Romani","Epona's Song and the milk bottle."],
+  ["n-7","Cremia","The cart escort and Romani's Mask."],
+  ["n-8","Mr. Dotour","Piece of Heart at the Mayor's meeting."],
+  ["n-9","Madame Aroma","Kafei's Mask and Chateau Romani."],
+  ["n-10","Toto","The Milk Bar sound check."],
+  ["n-11","Gorman","Circus Leader's Mask."],
+  ["n-12","Postman","Counting game Piece of Heart and Postman's Hat."],
+  ["n-13","Rosa Sisters","Piece of Heart for teaching Kamaro's dance."],
+  ["n-14","Toilet hand","Piece of Heart in the Stock Pot Inn."],
+  ["n-15","Anju's Grandmother","Two Pieces of Heart."],
+  ["n-16","Kamaro","Kamaro's Mask."],
+  ["n-17","Grog","Bunny Hood."],
+  ["n-18","Gorman Brothers","Garo's Mask."],
+  ["n-19","Shiro","Stone Mask."],
+  ["n-20","Guru-Guru","Bremen Mask."]
+]}]},
+
+{ id:"minigames", name:"Mini-games", intro:"17 in all. Tick each one once you've won it, whether or not it still had a prize for you.", groups:[
+ { name:"Clock Town", items:[
+  ["mg-tsg","Town Shooting Gallery","East Clock Town, 6 AM to 10 PM, 20 rupees, Hero's Bow. Score 40+ for the Large Quiver (then the Largest); a perfect 50 earns a Piece of Heart."],
+  ["mg-hd","Honey & Darling","East Clock Town, 10 rupees. A perfect score each day: Bombchus on Day 1, bombs on Day 2, the bow on the Final Day. All three in one cycle earns a Piece of Heart."],
+  ["mg-deku","Deku Scrub Playground","North Clock Town, 10 rupees, Deku Mask. Beat the day's record on all three days of one cycle for a Piece of Heart."],
+  ["mg-tcs","Treasure Chest Shop","East Clock Town. Reach the chest in the maze before time runs out. Each form pays a different fee for a different prize: Deku Link 10 rupees for Deku Nuts, Goron Link 30 for the Piece of Heart, Zora Link 5 and Link 20 for rupees.",0,[["mg-tcs-deku","Deku Link"],["mg-tcs-goron","Goron Link"],["mg-tcs-zora","Zora Link"],["mg-tcs-link","Link"]]],
+  ["mg-sword","Swordsman's School","West Clock Town, 10 rupees for the expert course. Cut ten logs; a perfect 30 earns a Piece of Heart."],
+  ["mg-post","Postman's counting game","Post Office, Day 1 or 2, 3 PM to midnight. Stop the watch at exactly 10.00 seconds for a Piece of Heart."],
+  ["mg-bomb","Bombers' hide-and-seek","Day 1, free. Pop the North Clock Town balloon, then tag all five Bombers. As Deku Link you only get the hideout code; as Link you get the code and the Bombers' Notebook.",0,[["mg-bomb-deku","Deku Link"],["mg-bomb-link","Link"]]]
+ ]},
+ { name:"Termina Field", items:[
+  ["mg-keaton","Keaton Quiz","North Clock Town, Milk Road or Mountain Village. Wear the Keaton Mask, cut the moving grass and answer five questions for a Piece of Heart."]
+ ]},
+ { name:"Southern Swamp", items:[
+  ["mg-ssg","Swamp Shooting Gallery","Road to Southern Swamp, 20 rupees, Hero's Bow. 2,120 points for a quiver upgrade; 2,180+ on a later run for a Piece of Heart."],
+  ["mg-boat","Koume's boat cruise","Swamp Tourist Center, after Woodfall Temple. Hit 20 targets without hitting Koume too often for a Piece of Heart."],
+  ["mg-picto","Pictograph Contest","Swamp Tourist Center, before Woodfall Temple is cleared. Bring a pictograph of Tingle or the Deku King for a Piece of Heart."]
+ ]},
+ { name:"Snowhead", items:[
+  ["mg-goron","Goron Race","Goron Racetrack, after Snowhead Temple and the Powder Keg. Win as Goron Link for a bottle of Gold Dust."]
+ ]},
+ { name:"Romani Ranch & Milk Road", items:[
+  ["mg-balloon","Romani's balloon archery","Romani Ranch, Day 1, 6 AM to 6 PM. Pop all ten balloons from horseback in under two minutes to learn Epona's Song."],
+  ["mg-dog","Doggy Racetrack","Romani Ranch. Use the Mask of Truth to pick a dog; win 150+ rupees in one race for a Piece of Heart."],
+  ["mg-gorman","Gorman Track race","Milk Road, daytime, 10 rupees. Beat the Gorman Brothers on Epona for Garo's Mask."]
+ ]},
+ { name:"Great Bay", items:[
+  ["mg-beaver","Beaver races","Waterfall Rapids, Zora Mask. Beat both brothers for a bottle, then again under a tighter limit for a Piece of Heart."],
+  ["mg-fish","Fisherman's jumping game","Great Bay Coast, daytime, 20 rupees, after Great Bay Temple. Score 20 for a Piece of Heart."]
+ ]}
+]},
+
+{ id:"holes", name:"Hidden holes", intro:"25 hidden holes, plus the three Ikana Graveyard graves at the end. Tick each one once you've been inside.", groups:[
+ { name:"Termina Field", items:[
+  ["hh-1","Dodongo grotto","North. Stun and defeat both Dodongos. Reward: Piece of Heart."],
+  ["hh-2","North Gossip Stones","Just outside North Clock Town. Play your form's song to the stone."],
+  ["hh-3","Pillar grotto","East. Climb the tall rock pillar and drop through the hole on top. Reward: small prize."],
+  ["hh-4","East Gossip Stones","Near the Astral Observatory, facing Ikana Canyon."],
+  ["hh-5","Observatory Business Scrub","Spot him through the telescope. Grow a Magic Bean with the Song of Storms to reach him. Reward: Piece of Heart for 150 rupees (100 on the second offer)."],
+  ["hh-6","Peahat grotto","South, near Milk Road, under butterflies. The Peahat fights from 6 AM to 6 PM. Reward: Piece of Heart."],
+  ["hh-7","South Gossip Stones","On the grass between the swamp road and Milk Road."],
+  ["hh-8","Long grass grotto","A small gap in the thick grass to the south. Reward: rupees."],
+  ["hh-9","Cow grotto","Listen for mooing and bomb the spot. Play Epona's Song with an empty bottle for milk."],
+  ["hh-10","Water grotto","West, near the Great Bay fence. Break the boulder, clear the bees, dive as Zora Link. Reward: Piece of Heart."],
+  ["hh-11","West Gossip Stones","A boulder between North and West Termina Field. Bomb it or punch it as Goron Link."]
+ ]},
+ { name:"Southern Swamp & Deku Palace", items:[
+  ["hh-12","Swamp road grotto","Road to Southern Swamp, near the tree with a Bad Bat. Reward: rupees."],
+  ["hh-13","Woods of Mystery grotto","Follow the monkey to a clearing. Reward: rupees."],
+  ["hh-14","Deku Palace ledge grotto","Launch from a Deku Flower and glide over. Reward: rupees."],
+  ["hh-15","Bean Seller grotto","Deku Palace garden, as Deku Link. One free Magic Bean, plus Spring Water to bottle."]
+ ]},
+ { name:"Snowhead", items:[
+  ["hh-16","Spring tunnel grotto","Mountain Village, after spring. Climb the ledge as Goron Link. Reward: rupees."],
+  ["hh-17","Twin Islands slope grotto","Above the slope to the Goron Racetrack. Climb as Goron Link and blow it open. Reward: rupees."],
+  ["hh-18","Hot Spring grotto","Twin Islands. Melt the ice with a Fire Arrow or Hot Spring Water, or wait for spring. Hot Spring Water to bottle."],
+  ["hh-19","Snowball grotto","Road to Snowhead Temple. Bomb the snowballs. Reward: rupees."]
+ ]},
+ { name:"Great Bay", items:[
+  ["hh-20","Fisherman's Hut grotto","Behind the hut on Great Bay Coast. Reward: rupees."],
+  ["hh-21","Cliff cow grotto","A cliff ledge on Great Bay Coast, reached with the Hookshot. Milk with Epona's Song."],
+  ["hh-22","Zora Cape boulder grotto","Bomb or Goron-pound the boulder. Reward: rupees or Bombchus."]
+ ]},
+ { name:"Ikana", items:[
+  ["hh-23","Road to Ikana grotto","Goron-pound the boulder or blow it up with a Powder Keg. Reward: rupees or Bombchus."],
+  ["hh-24","Graveyard stone circle grotto","Bomb the circle of rocks in Ikana Graveyard and beat the guards. Reward: rupees or Bombchus."],
+  ["hh-25","Secret Shrine","Ikana Canyon. Shoot a Light Arrow at the sun above the waterfall door. Four miniboss rooms, then a Piece of Heart."]
+ ]},
+ { name:"Ikana Graveyard graves", items:[
+  ["hh-g1","Night 1: Flat's grave","Wear the Captain's Hat to have the Stalchildren open it. Reward: Song of Storms."],
+  ["hh-g2","Night 2 grave","Defeat the Iron Knuckle. Needs the Lens of Truth and bombs. Reward: Piece of Heart."],
+  ["hh-g3","Night 3 grave","Help Dampé dig up the Big Poe for a bottle."]
+ ]}
+]},
+
+{ id:"owls", name:"Owl Statues", intro:"Strike each with your sword to activate it.", groups:[{ items:[
+  ["w-1","South Clock Town"],["w-2","Termina Field","At the Milk Road entrance."],
+  ["w-3","Southern Swamp"],["w-4","Woodfall"],["w-5","Mountain Village"],["w-6","Snowhead"],
+  ["w-7","Great Bay Coast","On the Marine Research Lab platform."],["w-8","Zora Cape"],
+  ["w-9","Ikana Canyon"],["w-10","Stone Tower"]
+]}]},
+
+{ id:"maps", name:"Tingle's maps", intro:"Each costs 20 rupees where Tingle sells it locally, or 40 from the neighbouring region.", groups:[{ items:[
+  ["t-1","Clock Town","North Clock Town, 5 rupees."],
+  ["t-2","Woodfall","Road to Southern Swamp."],
+  ["t-3","Snowhead","Twin Islands."],
+  ["t-4","Romani Ranch","Milk Road."],
+  ["t-5","Great Bay","Great Bay Coast."],
+  ["t-6","Stone Tower","Ikana Canyon."]
+]}]},
+
+{ id:"frogs", name:"Frog Choir", intro:"Wear Don Gero's Mask and speak to each frog to invite it.", groups:[{ items:[
+  ["fr-1","Mountain Village frog"],
+  ["fr-2","Laundry Pool frog","Clock Town."],
+  ["fr-3","Southern Swamp frog","Appears once Woodfall is cleared."],
+  ["fr-4","Woodfall Temple frog","Freed by defeating Gekko."],
+  ["fr-5","Great Bay Temple frog","Freed by defeating Gekko."]
+]}]}
+];
+
+/* ===================== State ===================== */
+const LS_KEY="mm100-progress-v1", LS_UI="mm100-ui-v1";
+let state={c:{}};
+let ui={collapsed:{},hideDone:false};
+try{const s=JSON.parse(localStorage.getItem(LS_KEY));if(s&&s.c)state=s}catch(e){}
+try{const u=JSON.parse(localStorage.getItem(LS_UI));if(u)ui=Object.assign(ui,u)}catch(e){}
+function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
+function saveUI(){try{localStorage.setItem(LS_UI,JSON.stringify(ui))}catch(e){}}
+
+const ITEMS={}; // id -> {max, cat, row}
+DATA.forEach(cat=>cat.groups.forEach(g=>g.items.forEach(it=>{
+  ITEMS[it[0]]={max:it[3]||1,cat:cat.id,subs:(it[4]||[]).map(x=>x[0])};
+  (it[4]||[]).forEach(([sid])=>{ITEMS[sid]={max:1,cat:cat.id,parent:it[0],subs:[]}});
+})));
+const LEGACY={"s-wf-k":"s-wf","s-sh-k":"s-sh","s-gb-k":"s-gb","s-st-k":"s-st"};
+function migrate(c){for(const k in LEGACY){if(c[k]){KEYS(LEGACY[k]).forEach(([sid])=>c[sid]=1)}delete c[k]}return c}
+migrate(state.c);
+const val=id=>Math.min(state.c[id]||0,ITEMS[id].max);
+const unitsAll=id=>ITEMS[id].max+ITEMS[id].subs.length;
+const unitsDone=id=>val(id)+ITEMS[id].subs.reduce((n,s)=>n+val(s),0);
+const rowDone=id=>unitsDone(id)>=unitsAll(id);
+
+/* ===================== Render ===================== */
+const $=s=>document.querySelector(s);
+const main=$("#main"), nav=$("#nav");
+const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="#181232" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>';
+
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+DATA.forEach(cat=>{
+  const sec=el("section","cat");sec.id=cat.id;cat.el=sec;
+  if(ui.collapsed[cat.id])sec.classList.add("collapsed");
+  const head=el("button","cat-head");head.type="button";
+  head.setAttribute("aria-expanded",!ui.collapsed[cat.id]);
+  head.innerHTML=`<h2>${esc(cat.name)}</h2><span class="count"></span>${CHEV}`;
+  head.onclick=()=>{const c=sec.classList.toggle("collapsed");head.setAttribute("aria-expanded",!c);ui.collapsed[cat.id]=c;saveUI();updateCollapseBtn()};
+  sec.appendChild(head);cat.countEl=head.querySelector(".count");
+  const body=el("div","cat-body");sec.appendChild(body);
+  if(cat.intro)body.appendChild(el("p","cat-intro",esc(cat.intro)));
+  cat.groups.forEach(g=>{
+    const gw=el("div","group");g.el=gw;
+    if(g.name){const h=el("h3",null,`${esc(g.name)} <small></small>`);gw.appendChild(h);g.countEl=h.querySelector("small")}
+    const ul=el("ul","items");gw.appendChild(ul);
+    g.items.forEach(([id,t,note,max,subs])=>{
+      const li=el("li","item"+(max?" counter":""));
+      li.dataset.search=(t+" "+(note||"")+" "+(subs||[]).map(x=>x[1]).join(" ")+" "+(g.name||"")+" "+cat.name).toLowerCase();
+      ITEMS[id].row=li;
+      if(max){
+        li.innerHTML=`<svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#3b3070" stroke-width="2.5"/><circle class="arc" cx="12" cy="12" r="10" fill="none" stroke="#f2b84b" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 12 12)" stroke-dasharray="62.83" stroke-dashoffset="62.83"/></svg>
+          <span class="t">${esc(t)}</span>
+          <div class="stepper"><button type="button" class="dec" aria-label="Remove one from ${esc(t)}">−</button><output aria-live="polite"></output><button type="button" class="inc" aria-label="Add one to ${esc(t)}">+</button></div>
+          ${note?`<span class="note">${esc(note)}</span>`:""}
+          <div class="pips">${"<i></i>".repeat(max)}</div>`;
+        li.querySelector(".dec").onclick=e=>{e.stopPropagation();setVal(id,val(id)-1)};
+        li.querySelector(".inc").onclick=e=>{e.stopPropagation();setVal(id,val(id)+1)};
+      }else{
+        li.innerHTML=`<button type="button" class="box" role="checkbox" aria-checked="false" aria-label="${esc(t)}">${CHECK}</button>
+          <span class="t">${esc(t)}</span>${note?`<span class="note">${esc(note)}</span>`:""}`;
+        if(subs&&subs.length){
+          const wrap=el("div","subs");
+          subs.forEach(([sid,label])=>{
+            const pb=el("button","pill",`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>${esc(label)}`);
+            pb.type="button";pb.setAttribute("role","checkbox");pb.setAttribute("aria-checked","false");
+            pb.setAttribute("aria-label",t+": "+label);
+            pb.onclick=e=>{e.stopPropagation();setVal(sid,val(sid)?0:1)};
+            ITEMS[sid].row=pb;wrap.appendChild(pb);
+          });
+          li.appendChild(wrap);
+        }
+        li.onclick=e=>{if(window.getSelection().toString())return;setVal(id,val(id)?0:1)};
+      }
+      ul.appendChild(li);
+    });
+    body.appendChild(gw);
+  });
+  main.insertBefore(sec,$("#empty"));
+
+  const navLi=el("li");const b=el("button");b.type="button";
+  b.innerHTML=`<span class="n">${esc(cat.name)}</span><span class="c"></span><span class="bar"><i></i></span>`;
+  b.onclick=()=>{if(sec.classList.contains("collapsed"))head.click();sec.scrollIntoView({block:"start"})};
+  navLi.appendChild(b);nav.appendChild(navLi);cat.navEl=b;
+});
+
+function paintItem(id){
+  const it=ITEMS[id],v=val(id),li=it.row;
+  if(it.parent){li.classList.toggle("on",!!v);li.setAttribute("aria-checked",v?"true":"false");return}
+  li.classList.toggle("done",v>=it.max);
+  if(it.max>1){
+    li.querySelector("output").innerHTML=`<b>${v}</b> / ${it.max}`;
+    li.querySelector(".dec").disabled=v<=0;
+    li.querySelector(".inc").disabled=v>=it.max;
+    li.querySelectorAll(".pips i").forEach((p,i)=>p.classList.toggle("on",i<v));
+    li.querySelector(".arc").setAttribute("stroke-dashoffset",(62.83*(1-v/it.max)).toFixed(2));
+  }else{
+    li.querySelector(".box").setAttribute("aria-checked",v?"true":"false");
+  }
+}
+
+function paintTotals(){
+  let all=0,done=0;
+  DATA.forEach(cat=>{
+    let cAll=0,cDone=0;
+    cat.groups.forEach(g=>{
+      let gA=0,gD=0;
+      g.items.forEach(([id])=>{gA+=unitsAll(id);gD+=unitsDone(id)});
+      if(g.countEl)g.countEl.textContent=`${gD} / ${gA}`;
+      cAll+=gA;cDone+=gD;
+    });
+    cat.countEl.innerHTML=`<b>${cDone}</b> / ${cAll}`;
+    cat.el.classList.toggle("full",cDone===cAll);
+    cat.navEl.querySelector(".c").textContent=`${cDone}/${cAll}`;
+    cat.navEl.querySelector(".bar i").style.width=(100*cDone/cAll)+"%";
+    cat.navEl.classList.toggle("full",cDone===cAll);
+    all+=cAll;done+=cDone;
+  });
+  const p=done/all;
+  const hoursLeft=Math.ceil(72*(1-p));
+  const hero=$("#hero"),title=$("#dayTitle"),hours=$("#hoursLine");
+  let day;
+  if(p>=1)day="New Day";else if(p<1/3)day="First Day";else if(p<2/3)day="Second Day";else day="Final Day";
+  title.innerHTML=`<span>Dawn</span><span class="of">of ${p>=1?"a":"the"}</span><span>${day}</span>`;
+  hero.classList.toggle("dawn",p>=1);
+  if(p>=1)hours.innerHTML=`All <strong>${all}</strong> found. Termina is saved.`;
+  else hours.innerHTML=`<strong>${hoursLeft} hour${hoursLeft===1?"":"s"}</strong> remain, with ${done} of ${all} found (${Math.floor(p*100)}%)`;
+  for(let i=0;i<3;i++){const f=Math.max(0,Math.min(1,p*3-i));$("#seg"+i).style.width=(f*100)+"%"}
+  $("#moon").style.transform=`translateY(${(p*70).toFixed(1)}px) scale(${(1+p*.35).toFixed(3)})`;
+}
+
+function paintAll(){Object.keys(ITEMS).forEach(paintItem);paintTotals();applyFilter()}
+
+function setVal(id,v){
+  const it=ITEMS[id];v=Math.max(0,Math.min(it.max,v));
+  if(v===val(id))return;
+  if(v)state.c[id]=v;else delete state.c[id];
+  saveLocal();paintItem(id);if(it.parent)paintItem(it.parent);paintTotals();
+  if(ui.hideDone)applyFilter();
+  scheduleSync();
+}
+
+/* ===================== Filter ===================== */
+const q=$("#q"),hideDone=$("#hideDone");
+hideDone.checked=!!ui.hideDone;
+function applyFilter(){
+  const term=q.value.trim().toLowerCase();
+  let any=false;
+  DATA.forEach(cat=>{
+    let catVis=false;
+    cat.groups.forEach(g=>{
+      let gVis=false;
+      g.items.forEach(([id])=>{
+        const it=ITEMS[id];
+        const show=(!term||it.row.dataset.search.includes(term))&&!(ui.hideDone&&rowDone(id));
+        it.row.classList.toggle("hidden",!show);if(show)gVis=true;
+      });
+      g.el.classList.toggle("hidden",!gVis);if(gVis)catVis=true;
+    });
+    cat.el.classList.toggle("hidden",!catVis);if(catVis)any=true;
+    if(term&&catVis&&cat.el.classList.contains("collapsed"))cat.el.classList.remove("collapsed");
+  });
+  const empty=$("#empty");
+  empty.textContent=term?`Nothing matches "${q.value.trim()}". Try a place, like Ikana, or a character, like Anju.`:"Everything here is complete. Turn off Hide completed to see it all again.";
+  empty.classList.toggle("show",!any);
+}
+q.addEventListener("input",applyFilter);
+hideDone.addEventListener("change",()=>{ui.hideDone=hideDone.checked;saveUI();applyFilter()});
+
+const collapseBtn=$("#collapseAll");
+function updateCollapseBtn(){collapseBtn.textContent=DATA.every(c=>c.el.classList.contains("collapsed"))?"Expand all":"Collapse all"}
+collapseBtn.onclick=()=>{
+  const collapse=collapseBtn.textContent==="Collapse all";
+  DATA.forEach(c=>{c.el.classList.toggle("collapsed",collapse);ui.collapsed[c.id]=collapse;c.el.querySelector(".cat-head").setAttribute("aria-expanded",!collapse)});
+  saveUI();updateCollapseBtn();
+};
+updateCollapseBtn();
+
+/* ===================== Reset ===================== */
+const scrim=$("#scrim");
+$("#resetBtn").onclick=()=>{scrim.classList.add("open");$("#dlgCancel").focus()};
+$("#dlgCancel").onclick=()=>scrim.classList.remove("open");
+scrim.addEventListener("click",e=>{if(e.target===scrim)scrim.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")scrim.classList.remove("open")});
+$("#dlgOk").onclick=()=>{state={c:{}};saveLocal();paintAll();scheduleSync();scrim.classList.remove("open")};
+
+/* ===================== Account sync ===================== */
+const syncEl=$("#sync");
+function setSync(mode,text){syncEl.className="sync "+mode;syncEl.textContent=text}
+let ref=null,writing=false,dirty=false,timer=null,readOnly=false;
+
+function scheduleSync(){
+  if(!ref||readOnly)return;
+  dirty=true;clearTimeout(timer);timer=setTimeout(flush,700);
+}
+async function flush(){
+  if(!ref||writing)return;
+  writing=true;dirty=false;
+  setSync("cloud","Saving…");
+  try{
+    await ref.set({v:1,c:Object.assign({},state.c)});
+    setSync("cloud","Saved to your account");
+  }catch(e){
+    if(e&&e.code==="invalid_argument"){readOnly=true;setSync("local","Saved in this browser only")}
+    else if(e&&e.code==="unavailable"){dirty=true;setTimeout(flush,1500+Math.random()*1000)}
+    else setSync("local","Couldn't reach your account. Saved in this browser.");
+  }
+  writing=false;
+  if(dirty&&!readOnly){clearTimeout(timer);timer=setTimeout(flush,300)}
+}
+
+(async()=>{
+  if(!window.claude||typeof window.claude.use!=="function")return;
+  try{
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    const uid=user?await user.id():null;
+    if(!db||!uid){setSync("local","Saved in this browser");return}
+    ref=db.doc("data/users/"+uid+"/progress");
+    setSync("","Connecting to your account…");
+    let confirmed=false;
+    const slow=setTimeout(()=>{if(!confirmed)setSync("local","Account not reachable yet. Saved in this browser.")},10000);
+    ref.onSnapshot(snap=>{
+      if(!snap.metadata.fromCache&&!confirmed){confirmed=true;clearTimeout(slow)}
+      if(snap.metadata.hasPendingWrites||dirty||writing)return;
+      if(snap.exists){
+        const d=snap.data();
+        if(d&&d.c&&typeof d.c==="object"){
+          const next={};
+          const raw=migrate(Object.assign({},d.c));
+          for(const k in raw){if(ITEMS[k]){const n=Number(raw[k]);if(n>0)next[k]=Math.min(n,ITEMS[k].max)}}
+          if(JSON.stringify(next)!==JSON.stringify(state.c)){state={c:next};saveLocal();paintAll()}
+        }
+        if(confirmed)setSync("cloud","Saved to your account");
+      }else if(confirmed){
+        // First visit with an account: carry over anything ticked in this browser.
+        if(Object.keys(state.c).length)scheduleSync();
+        setSync("cloud","Saved to your account");
+      }
+    },err=>{clearTimeout(slow);ref=null;setSync("local","Saved in this browser")});
+  }catch(e){setSync("local","Saved in this browser")}
+})();
+
+paintAll();
+</script>
+</body>
+</html>
