@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generational Professor Oak Challenge</title>
+<style>
+:root{--bg:#fbfbfa;--panel:#fff;--head:#f7f7f5;--line:#e6e6e3;--text:#1c1c1a;--muted:#6f6f6a;--accent:#2f6f4f;--soft:#eef5f0;--hbg:#fbfbfa;--warn:#a86a1a;--warnbg:#fdf1e3;--pill:#eef1f8;--pilltx:#4a5a86;--dng:#a33;--dngbg:#fdf6f6;--dngl:#e3c9c9}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161715;--panel:#1e201d;--head:#232621;--line:#31342f;--text:#ecece8;--muted:#9b9d96;--accent:#6fc096;--soft:#1f2c24;--hbg:#161715;--warn:#e0a45a;--warnbg:#33281a;--pill:#27304a;--pilltx:#a9b8e6;--dng:#f08a8a;--dngbg:#2e1c1c;--dngl:#5a3333}}
+:root[data-theme="dark"]{--bg:#161715;--panel:#1e201d;--head:#232621;--line:#31342f;--text:#ecece8;--muted:#9b9d96;--accent:#6fc096;--soft:#1f2c24;--hbg:#161715;--warn:#e0a45a;--warnbg:#33281a;--pill:#27304a;--pilltx:#a9b8e6;--dng:#f08a8a;--dngbg:#2e1c1c;--dngl:#5a3333}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hbg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hbg);border-bottom:1px solid var(--line)}
+.hw{max-width:900px;margin:0 auto;padding:10px 14px 0}
+h1{font-size:15px;font-weight:600;margin:0}
+.sub{font-size:12px;color:var(--muted);margin:1px 0 8px}
+.ov{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.bar,.mini{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i,.mini i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.pct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 10px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;appearance:none;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font:inherit;font-size:13px;padding:8px 10px;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+nav button small{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
+nav button[aria-selected="true"]{color:var(--text);font-weight:600;border-bottom-color:var(--accent)}
+main{max-width:900px;margin:0 auto;padding:14px 14px 48px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=search]{flex:1 1 100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
+.tg{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;min-height:36px}
+.danger{margin-left:auto;font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--dngl);background:var(--dngbg);color:var(--dng);border-radius:8px;cursor:pointer}
+details.legend{font-size:13px;color:var(--muted);margin-bottom:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 12px}
+details.legend summary{cursor:pointer;color:var(--text);font-weight:500}
+details.legend ul{margin:8px 0 0;padding-left:18px}
+details.sec{margin-bottom:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+details.sec>summary{display:flex;align-items:center;gap:10px;padding:12px;background:var(--head);cursor:pointer;list-style:none;font-weight:600;font-size:14px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+.st{flex:1}
+.cnt{font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.item{display:flex;align-items:flex-start;gap:12px;padding:11px 12px;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border-bottom:0}
+.item.on{background:var(--soft)}
+.item input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+.t{display:flex;flex-direction:column;gap:1px;min-width:0;overflow-wrap:anywhere}
+.nm{font-weight:500}
+.item.on .nm{color:var(--muted);text-decoration:line-through}
+.o{font-size:13px}
+.n{font-size:12px;color:var(--muted)}
+a{color:var(--accent)}
+.pill{display:inline-block;font-size:10px;font-weight:600;padding:1px 5px;border-radius:4px;margin-left:6px;background:var(--pill);color:var(--pilltx);vertical-align:1px}
+.pill.m{background:var(--warnbg);color:var(--warn)}
+.empty{font-size:14px;line-height:1.6;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:22px;background:var(--panel)}
+.gt{font-size:13px;color:var(--muted);margin:0 0 10px}
+.hidden{display:none !important}
+.bkb{padding:12px}
+.bkr{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.hc .item.on{display:none}
+@media(min-width:700px){input[type=search]{flex:1 1 220px}}
+</style>
+</head>
+<body>
+<header><div class="hw">
+<h1>Generational Professor Oak Challenge</h1>
+<div class="sub">Gens 1–7 · 11 runs · <span id="sy">Saved on this device</span></div>
+<div class="ov"><div class="bar"><i id="ob"></i></div><div class="pct" id="ot"></div></div>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+<main id="panels"></main>
+<script>
+const RUNS = [
+{id:"y", title:"Gen 1 — Pokémon Yellow", mons:[
+["Pidgey","Route 1 (70%)",""],
+["Pidgeotto","Evolve Pidgey (Lv. 18)",""],
+["Pidgeot","Evolve Pidgeotto (Lv. 36)",""],
+["Rattata","Route 1 (30%)",""],
+["Raticate","Evolve Rattata (Lv. 20)",""],
+["Nidoran♀","Route 22 (25%)",""],
+["Nidorina","Evolve Nidoran♀ (Lv. 16)",""],
+["Nidoqueen","Evolve Nidorina (Moon Stone)",""],
+["Nidoran♂","Route 22 (35%)",""],
+["Nidorino","Evolve Nidoran♂ (Lv. 16)",""],
+["Nidoking","Evolve Nidorino (Moon Stone)",""],
+["Mankey","Route 22 (20%)",""],
+["Primeape","Evolve Mankey (Lv. 28)",""],
+["Spearow","Route 22 (10%)",""],
+["Fearow","Evolve Spearow (Lv. 20)",""],
+["Caterpie","Viridian Forest (55%)",""],
+["Metapod","Evolve Caterpie (Lv. 07)",""],
+["Butterfree","Evolve Metapod (Lv. 10)",""],
+["Sandshrew","Route 3 (15%)",""],
+["Sandslash","Evolve Sandshrew (Lv. 22)",""],
+["Magikarp","Route 4 (Gift - Pokémon Center)",""],
+["Gyarados","Evolve Magikarp (Lv. 20)",""],
+["Zubat","Mt. Moon 1F (75%)",""],
+["Golbat","Evolve Zubat (Lv. 22)",""],
+["Geodude","Mt. Moon 1F (20%)",""],
+["Graveler","Evolve Geodude (Lv. 20)",""],
+["Golem","Evolve Graveler (Trade)",""],
+["Paras","Mt. Moon B1F (10%)",""],
+["Parasect","Evolve Paras (Lv. 24)",""],
+["Bulbasaur","Cerulean City (Gift)",""],
+["Ivysaur","Evolve Bulbasaur (Lv. 16)",""],
+["Venusaur","Evolve Ivysaur (Lv. 32)",""],
+["Mew","Nugget Bridge (Glitch)","https://www.youtube.com/watch?v=gW6NywxZVps"],
+["Oddish","Route 25 (35%)","Catch a second one for Johto"],
+["Gloom","Evolve Oddish (Lv. 21)",""],
+["Vileplume","Evolve Gloom (Leaf Stone)",""],
+["Venonat","Route 25 (10%)",""],
+["Venomoth","Evolve Venonat (Lv. 31)",""],
+["Bellsprout","Route 25 (25%)",""],
+["Weepinbell","Evolve Bellsprout (Lv. 21)",""],
+["Victreebel","Evolve Weepinbell (Leaf Stone)",""],
+["Charmander","Route 25 (Gift)",""],
+["Charmeleon","Evolve Charmander (Lv. 16)",""],
+["Charizard","Evolve Charmeleon (Lv. 36)",""],
+["Abra","Route 5 (15%)",""],
+["Kadabra","Evolve Abra (Lv. 16)",""],
+["Alakazam","Evolve Kadabra (Trade)",""],
+["Squirtle","Vermilion City (Gift)",""],
+["Wartortle","Evolve Squirtle (Lv. 16)",""],
+["Blastoise","Evolve Wartortle (Lv. 36)",""],
+["Drowzee","Route 11 (24%)",""],
+["Hypno","Evolve Drowzee (Lv. 26)",""],
+["Diglett","Diglett's Cave 1F (95%)",""],
+["Dugtrio","Evolve Diglett (Lv. 26)",""],
+["Magnemite","Route 10 (55%)",""],
+["Magneton","Evolve Magnemite (Lv. 30)",""],
+["Machop","Route 10 (5%)",""],
+["Machoke","Evolve Machop (Lv. 28)",""],
+["Machamp","Evolve Machoke (Trade)",""],
+["Onix","Rock Tunnel B1F (10%)",""],
+["Gastly","Pokémon Tower 3F (90%)",""],
+["Haunter","Evolve Gastly (Lv. 25)",""],
+["Gengar","Evolve Haunter (Trade)",""],
+["Cubone","Pokémon Tower 3F (9%)","Catch a second one for Alola"],
+["Marowak","Evolve Cubone (Lv. 28)",""],
+["Eevee","Celadon City (Gift - Rooftop)",""],
+["Vaporeon","Evolve Eevee (Water Stone)",""],
+["Vulpix","Celadon City (Gift - Game Corner)",""],
+["Ninetales","Evolve Vulpix (Fire Stone)",""],
+["Porygon","Celadon City (Gift - Game Corner)",""],
+["Doduo","Route 16 (35%)",""],
+["Dodrio","Evolve Doduo (Lv. 31)",""],
+["Ponyta","Route 17 (24%)",""],
+["Rapidash","Evolve Ponyta (Lv. 40)",""],
+["Farfetch'd","Route 13 (5%)",""],
+["Exeggcute","Safari Zone Area 1 (15%)","Catch a second one for Alola"],
+["Exeggutor","Evolve Exeggcute (Leaf Stone)",""],
+["Rhyhorn","Safari Zone Area 1 (10%)",""],
+["Rhydon","Evolve Rhyhorn (Lv. 42)",""],
+["Tangela","Safari Zone Area 1 (4%)",""],
+["Tauros","Safari Zone Area 2 (10%)",""],
+["Scyther","Safari Zone Area 3 (4%)",""],
+["Kangaskhan","Safari Zone Area 3 (15%)",""],
+["Pinsir","Safari Zone Area 4 (4%)",""],
+["Psyduck","Route 6 (Surf - 95%)",""],
+["Golduck","Evolve Psyduck (Lv. 33)",""],
+["Tentacool","Route 19 (Surf - 100%)",""],
+["Tentacruel","Evolve Tentacool (Lv. 30)",""],
+["Poliwag","Route 19 (Good Rod - 50%)","Catch a second one for Johto"],
+["Poliwhirl","Evolve Poliwag (Lv. 25)",""],
+["Poliwrath","Evolve Poliwhirl (Water Stone)",""],
+["Goldeen","Route 19 (Good Rod - 50%)",""],
+["Seaking","Evolve Goldeen (Lv. 33)",""],
+["Shellder","Route 18 (Super Rod - 60%)",""],
+["Cloyster","Evolve Shellder (Water Stone)",""],
+["Horsea","Route 12 (Super Rod - 70%)",""],
+["Seadra","Evolve Horsea (Lv. 32)",""],
+["Dratini","Safari Zone Area 1 (Super Rod - 20%)",""],
+["Dragonair","Evolve Dratini (Lv. 30)",""],
+["Dragonite","Evolve Dragonair (Lv. 55)",""],
+["Lapras","Silph Co. (Gift)",""],
+["Slowpoke","Seafoam Islands 1F (30%)","Catch a second one for Johto"],
+["Slowbro","Evolve Slowpoke (Lv. 37)",""],
+["Krabby","Seafoam Islands 1F (30%)",""],
+["Kingler","Evolve Krabby (Lv. 28)",""],
+["Seel","Seafoam Islands B1F (5%)",""],
+["Dewgong","Evolve Seel (Lv. 34)",""],
+["Staryu","Seafoam Islands B3F (Surf - 30%)",""],
+["Starmie","Evolve Staryu (Water Stone)",""],
+["Articuno","Seafoam Islands B4F (Static)",""],
+["Kabuto","Cinnabar Lab (Gift - Revive Dome Fossil)",""],
+["Kabutops","Evolve Kabuto (Lv. 40)",""],
+["Aerodactyl","Cinnabar Lab (Gift - Revive Old Amber)",""],
+["Growlithe","Pokémon Mansion 1F (20%)",""],
+["Arcanine","Evolve Growlithe (Fire Stone)",""],
+["Grimer","Pokémon Mansion 1F (20%)",""],
+["Muk","Evolve Grimer (Lv. 38)",""],
+["Ditto","Pokémon Mansion B1F (10%)",""],
+["Voltorb","Power Plant (20%)",""],
+["Electrode","Evolve Voltorb (Lv. 30)",""],
+["Zapdos","Power Plant (Static)",""],
+["Moltres","Victory Road 2F (Static)",""],
+["Lickitung","Cerulean Cave B1F (5%)",""],
+["Mewtwo","Cerulean Cave (Static)",""]
+]},
+
+{id:"c", title:"Gen 2 — Pokémon Crystal", mons:[
+["Chikorita","New Bark Town (Gift - Starter)",""],
+["Bayleef","Evolve Chikorita (Lv. 16)",""],
+["Meganium","Evolve Bayleef (Lv. 32)",""],
+["Crobat","Evolve Golbat (Max Happiness)",""],
+["Bellossom","Evolve Gloom (Sun Stone)",""],
+["Politoed","Evolve Poliwhirl (Trade holding King's Rock)",""],
+["Slowking","Evolve Slowpoke (Trade holding King's Rock)",""],
+["Steelix","Evolve Onix (Trade holding Metal Coat)",""],
+["Scizor","Evolve Scyther (Trade holding Metal Coat)",""],
+["Kingdra","Evolve Seadra (Trade holding Dragon Scale)",""],
+["Porygon2","Evolve Porygon (Trade holding Up-Grade)",""],
+["Sentret","Route 29 (Morning/Day - 40%)",""],
+["Furret","Evolve Sentret (Lv. 15)",""],
+["Hoothoot","Route 29 (Night - 95%)",""],
+["Noctowl","Evolve Hoothoot (Lv. 20)",""],
+["Hoppip","Route 29 (Morning/Day - 5%)",""],
+["Skiploom","Evolve Hoppip (Lv. 18)",""],
+["Jumpluff","Evolve Skiploom (Lv. 27)",""],
+["Pineco","Route 29 (Special Headbutt - 30%)",""],
+["Forretress","Evolve Pineco (Lv. 31)",""],
+["Phanpy","Route 46 (Morning - 5%)",""],
+["Donphan","Evolve Phanpy (Lv. 25)",""],
+["Aipom","Route 46 (Special Headbutt - 20%)",""],
+["Weedle","Route 30 (Morning/Day - 5%)",""],
+["Kakuna","Evolve Weedle (Lv. 7)",""],
+["Beedrill","Evolve Kakuna (Lv. 10)",""],
+["Ledyba","Route 30 (Morning - 30%)",""],
+["Ledian","Evolve Ledyba (Lv. 18)",""],
+["Spinarak","Route 30 (Night - 30%)",""],
+["Ariados","Evolve Spinarak (Lv. 22)",""],
+["Dunsparce","Dark Cave Route 31 Side (1%)",""],
+["Teddiursa","Dark Cave Route 31 Side (Morning - 5%)",""],
+["Ursaring","Evolve Teddiursa (Lv. 30)",""],
+["Wooper","Route 31 (Night - 30%)",""],
+["Quagsire","Evolve Wooper (Lv. 20)",""],
+["Togepi","Violet City (Gift - Egg)",""],
+["Togetic","Evolve Togepi (Max Happiness)",""],
+["Ekans","Route 32 (Morning/Day - 30%)",""],
+["Arbok","Evolve Ekans (Lv. 22)",""],
+["Natu","Ruins of Alph (90%)",""],
+["Xatu","Evolve Natu (Lv. 25)",""],
+["Smeargle","Ruins of Alph (Morning/Day - 10%)",""],
+["Unown","Ruins of Alph Interior (100%)",""],
+["Heracross","Route 33 (Special Headbutt - 30%)",""],
+["Snubbull","Route 34 (Morning/Day - 30%)",""],
+["Granbull","Evolve Snubbull (Lv. 23)",""],
+["Magby","Route 34 (Gift - Odd Egg)","Reload until hatching is confirmed"],
+["Magmar","Evolve Magby (Lv. 30)",""],
+["Eevee","Goldenrod City (Gift - Bill's House)",""],
+["Umbreon","Evolve Eevee (Max Happiness at Night)",""],
+["Yanma","Route 35 (Morning/Day - 1%)",""],
+["Sunkern","National Park (Day - 20%)",""],
+["Sunflora","Evolve Sunkern (Sun Stone)",""],
+["Stantler","Route 37 (Night - 40%)",""],
+["Koffing","Burned Tower 1F (30%)",""],
+["Weezing","Evolve Koffing (Lv. 35)",""],
+["Shuckle","Burned Tower 1F (Rock Smash - 10%)",""],
+["Miltank","Route 38 (Morning/Day - 5%)",""],
+["Meowth","Route 38 (Night - 40%)",""],
+["Persian","Evolve Meowth (Lv. 28)",""],
+["Corsola","Olivine City (Good Rod - 10%)",""],
+["Chinchou","Olivine Harbor (Good Rod - 20%)",""],
+["Lanturn","Evolve Chinchou (Lv. 27)",""],
+["Swinub","Ice Path 1F (Morning/Day - 40%)",""],
+["Piloswine","Evolve Swinub (Lv. 33)",""],
+["Delibird","Ice Path 1F (Night - 40%)",""],
+["Sneasel","Ice Path B2F (Night - 5%)",""],
+["Gligar","Route 45 (20%)",""],
+["Skarmory","Route 45 (Morning/Day - 5%)",""],
+["Tyrogue","Mt. Mortar (Gift - Dojo Master)",""],
+["Hitmonchan","Evolve Tyrogue (Lv. 20 with ATK lower than DEF)",""],
+["Raikou","Roaming",""],
+["Entei","Roaming",""],
+["Suicune","Tin Tower (Static)",""],
+["Ho-Oh","Tin Tower (Static)",""],
+["Lugia","Whirl Islands (Static)",""],
+["Murkrow","Route 7 (Night - 30%)",""],
+["Houndour","Route 7 (Night - 20%)",""],
+["Houndoom","Evolve Houndour (Lv. 24)",""],
+["Qwilfish","Route 12 (Super Rod - 10%)",""],
+["Slugma","Route 17 (Day - 35%)",""],
+["Magcargo","Evolve Slugma (Lv. 38)",""],
+["Misdreavus","Mt. Silver Waterfall Cave (Night - 30%)",""],
+["Larvitar","Mt. Silver Cave Entrance (Morning/Day - 5%)",""],
+["Pupitar","Evolve Larvitar (Lv. 30)",""],
+["Tyranitar","Evolve Pupitar (Lv. 55)",""],
+["Celebi","Event (PKHeX - Post-Red)",""]
+]},
+
+{id:"e", title:"Gen 3 — Pokémon Emerald", mons:[
+["Torchic","Route 101 (Gift - Starter)",""],
+["Combusken","Evolve Torchic (Lv. 16)",""],
+["Blaziken","Evolve Combusken (Lv. 36)",""],
+["Poochyena","Route 101 (45%)",""],
+["Mightyena","Evolve Poochyena (Lv. 18)",""],
+["Zigzagoon","Route 101 (45%)",""],
+["Linoone","Evolve Zigzagoon (Lv. 20)",""],
+["Wurmple","Route 101 (45%)","Catch two for the branching evolutions"],
+["Silcoon","Evolve Wurmple (Lv. 7)",""],
+["Beautifly","Evolve Silcoon (Lv. 10)",""],
+["Cascoon","Evolve Wurmple (Lv. 7)",""],
+["Dustox","Evolve Cascoon (Lv. 10)",""],
+["Wingull","Route 103 (10%)",""],
+["Pelipper","Evolve Wingull (Lv. 25)",""],
+["Lotad","Route 102 (20%)",""],
+["Lombre","Evolve Lotad (Lv. 14)",""],
+["Ludicolo","Evolve Lombre (Water Stone)",""],
+["Seedot","Route 103 (1%)",""],
+["Nuzleaf","Evolve Seedot (Lv. 14)",""],
+["Shiftry","Evolve Nuzleaf (Leaf Stone)",""],
+["Ralts","Route 102 (4%)","Catch a second, male one for Sinnoh"],
+["Kirlia","Evolve Ralts (Lv. 20)",""],
+["Gardevoir","Evolve Kirlia (Lv. 30)",""],
+["Taillow","Route 104 (10%)",""],
+["Swellow","Evolve Taillow (Lv. 22)",""],
+["Shroomish","Petalburg Woods (15%)",""],
+["Breloom","Evolve Shroomish (Lv. 23)",""],
+["Slakoth","Petalburg Woods (5%)",""],
+["Vigoroth","Evolve Slakoth (Lv. 18)",""],
+["Slaking","Evolve Vigoroth (Lv. 36)",""],
+["Nincada","Route 116 (20%)","Leave one blank space in the party for Shedinja"],
+["Ninjask","Evolve Nincada (Lv. 20)",""],
+["Shedinja","Evolve Nincada (Lv. 20)",""],
+["Whismur","Route 116 (20%)",""],
+["Loudred","Evolve Whismur (Lv. 20)",""],
+["Exploud","Evolve Loudred (Lv. 40)",""],
+["Skitty","Route 116 (2%)",""],
+["Delcatty","Evolve Skitty (Moon Stone)",""],
+["Makuhita","Granite Cave 1F (50%)",""],
+["Hariyama","Evolve Makuhita (Lv. 24)",""],
+["Sableye","Granite Cave B1F (10%)",""],
+["Aron","Granite Cave B1F (40%)",""],
+["Lairon","Evolve Aron (Lv. 32)",""],
+["Aggron","Evolve Lairon (Lv. 42)",""],
+["Nosepass","Granite Cave B2F (Rock Smash - 30%)",""],
+["Electrike","Route 110 (30%)",""],
+["Manectric","Evolve Electrike (Lv. 26)",""],
+["Plusle","Route 110 (2%)",""],
+["Minun","Route 110 (15%)",""],
+["Gulpin","Route 110 (15%)",""],
+["Swalot","Evolve Gulpin (Lv. 26)",""],
+["Volbeat","Route 117 (1%)",""],
+["Illumise","Route 117 (18%)",""],
+["Anorith","Rustboro City (Gift - Revive Claw Fossil)",""],
+["Armaldo","Evolve Anorith (Lv. 40)",""],
+["Trapinch","Route 111 Desert (35%)",""],
+["Vibrava","Evolve Trapinch (Lv. 35)",""],
+["Flygon","Evolve Vibrava (Lv. 45)",""],
+["Cacnea","Route 111 Desert (6%)",""],
+["Cacturne","Evolve Cacnea (Lv. 32)",""],
+["Baltoy","Route 111 Desert (24%)",""],
+["Claydol","Evolve Baltoy (Lv. 36)",""],
+["Numel","Route 112 (75%)",""],
+["Spoink","Jagged Pass (20%)",""],
+["Grumpig","Evolve Spoink (Lv. 32)",""],
+["Camerupt","Evolve Numel (Lv. 33)",""],
+["Wynaut","Lavaridge Town (Gift - Egg)",""],
+["Wobbuffet","Evolve Wynaut (Lv. 15)",""],
+["Torkoal","Fiery Path (18%)",""],
+["Spinda","Route 113 (70%)",""],
+["Swablu","Route 114 (40%)",""],
+["Altaria","Evolve Swablu (Lv. 35)",""],
+["Seviper","Route 114 (9%)",""],
+["Lileep","Rustboro City (Gift - Revive Root Fossil)",""],
+["Cradily","Evolve Lileep (Lv. 40)",""],
+["Solrock","Meteor Falls (20%)",""],
+["Carvanha","Route 118 (Good Rod - 20%)",""],
+["Sharpedo","Evolve Carvanha (Lv. 30)",""],
+["Wailmer","Route 105 (Good Rod - 20%)",""],
+["Wailord","Evolve Wailmer (Lv. 40)",""],
+["Barboach","Route 111 (Good Rod - 20%)",""],
+["Whiscash","Evolve Barboach (Lv. 30)",""],
+["Corphish","Petalburg City (Good Rod - 20%)",""],
+["Crawdaunt","Evolve Corphish (Lv. 30)",""],
+["Tropius","Route 119 (9%)",""],
+["Kecleon","Route 119 (1%)",""],
+["Castform","Weather Institute (Gift)",""],
+["Absol","Route 120 (8%)",""],
+["Shuppet","Route 121 (30%)",""],
+["Banette","Evolve Shuppet (Lv. 37)",""],
+["Duskull","Mt. Pyre Tower 4F (10%)",""],
+["Dusclops","Evolve Duskull (Lv. 37)",""],
+["Girafarig","Safari Zone Southwest (20%)",""],
+["Mareep","Safari Zone Far South (30%)",""],
+["Flaaffy","Evolve Mareep (Lv. 15)",""],
+["Ampharos","Evolve Flaaffy (Lv. 30)",""],
+["Remoraid","Safari Zone Far South (Good Rod - 20%)",""],
+["Octillery","Evolve Remoraid (Lv. 25)",""],
+["Clamperl","Route 124 (Underwater - 65%)","Catch two for the branching evolutions"],
+["Huntail","Evolve Clamperl (Trade holding Deep Sea Tooth)",""],
+["Gorebyss","Evolve Clamperl (Trade holding Deep Sea Scale)",""],
+["Relicanth","Route 124 (Underwater - 5%)",""],
+["Snorunt","Shoal Cave B2F (Low Tide - 10%)","Catch a second, female one for Sinnoh"],
+["Glalie","Evolve Snorunt (Lv. 42)",""],
+["Spheal","Shoal Cave Room 1 (High Tide - 50%)",""],
+["Sealeo","Evolve Spheal (Lv. 32)",""],
+["Walrein","Evolve Sealeo (Lv. 44)",""],
+["Luvdisc","Route 128 (Super Rod - 40%)",""],
+["Rayquaza","Sky Pillar (Static)",""],
+["Kyogre","Marine Cave (Static)",""],
+["Groudon","Terra Cave (Static)",""],
+["Mawile","Victory Road B1F (5%)",""],
+["Beldum","Mossdeep City (Gift - Post-Hall of Fame)",""],
+["Metang","Evolve Beldum (Lv. 20)",""],
+["Metagross","Evolve Metang (Lv. 45)",""],
+["Bagon","Meteor Falls Deep B1F (25%)",""],
+["Shelgon","Evolve Bagon (Lv. 30)",""],
+["Salamence","Evolve Shelgon (Lv. 50)",""],
+["Regirock","Desert Ruins (Static)",""],
+["Regice","Island Cave (Static)",""],
+["Registeel","Ancient Tomb (Static)",""],
+["Deoxys","Birth Island (Static)",""],
+["Latias","Roaming",""],
+["Latios","Southern Island (Static)",""],
+["Cyndaquil","Littleroot Town (Gift - Hoenn Dex Complete)",""],
+["Quilava","Evolve Cyndaquil (Lv. 14)",""],
+["Typhlosion","Evolve Quilava (Lv. 36)",""],
+["Jirachi","Event (PKHeX - Post-Steven)",""]
+]},
+
+{id:"lg", title:"Gen 3.5 — Pokémon Leaf Green", mons:[
+["Eevee","Celadon City (Gift - Rooftop)",""],
+["Flareon","Evolve Eevee (Fire Stone)",""]
+]},
+
+{id:"p", title:"Gen 4 — Pokémon Platinum", mons:[
+["Piplup","Route 201 (Gift - Starter)",""],
+["Prinplup","Evolve Piplup (Lv. 16)",""],
+["Empoleon","Evolve Prinplup (Lv. 36)",""],
+["Ambipom","Evolve Aipom (Level with Double Hit)",""],
+["Mismagius","Evolve Misdreavus (Dusk Stone)",""],
+["Honchkrow","Evolve Murkrow (Dusk Stone)",""],
+["Weavile","Evolve Sneasel (Level with Razor Claw at Night)",""],
+["Magnezone","Evolve Magneton (Level at Mt. Coronet)",""],
+["Lickilicky","Evolve Lickitung (Level with Rollout)",""],
+["Rhyperior","Evolve Rhydon (Trade holding Protector)",""],
+["Tangrowth","Evolve Tangela (Level with Ancient Power)",""],
+["Magmortar","Evolve Magmar (Trade holding Magmarizer)",""],
+["Togekiss","Evolve Togetic (Shiny Stone)",""],
+["Yanmega","Evolve Yanma (Level with Ancient Power)",""],
+["Gliscor","Evolve Gligar (Level with Razor Fang at Night)",""],
+["Mamoswine","Evolve Piloswine (Level with Ancient Power)",""],
+["Porygon-Z","Evolve Porygon2 (Trade holding Dubious Disc)",""],
+["Gallade","Evolve Kirlia (Dawn Stone, male only)",""],
+["Probopass","Evolve Nosepass (Level at Mt. Coronet)",""],
+["Dusknoir","Evolve Dusclops (Trade holding Reaper Cloth)",""],
+["Froslass","Evolve Snorunt (Dawn Stone, female only)",""],
+["Starly","Route 201 (Morning/Day - 50%)",""],
+["Staravia","Evolve Starly (Lv. 14)",""],
+["Staraptor","Evolve Staravia (Lv. 34)",""],
+["Bidoof","Route 201 (Morning/Day - 50%)",""],
+["Bibarel","Evolve Bidoof (Lv. 15)",""],
+["Kricketot","Route 201 (Morning/Night - 10%)",""],
+["Kricketune","Evolve Kricketot (Lv. 10)",""],
+["Shinx","Route 202 (20%)",""],
+["Luxio","Evolve Shinx (Lv. 15)",""],
+["Luxray","Evolve Luxio (Lv. 30)",""],
+["Budew","Route 204 (15%)",""],
+["Roselia","Evolve Budew (Max Happiness at Daytime)",""],
+["Roserade","Evolve Roselia (Shiny Stone)",""],
+["Omanyte","Oreburgh Museum (Gift - Revive Helix Fossil)",""],
+["Omastar","Evolve Omanyte (Lv. 40)",""],
+["Cranidos","Oreburgh Museum (Gift - Revive Skull Fossil)",""],
+["Rampardos","Evolve Cranidos (Lv. 30)",""],
+["Shieldon","Oreburgh Museum (Gift - Revive Armor Fossil)",""],
+["Bastiodon","Evolve Shieldon (Lv. 30)",""],
+["Pachirisu","Route 205 (10%)",""],
+["Buizel","Route 205 (15%)",""],
+["Floatzel","Evolve Buizel (Lv. 26)",""],
+["Shellos","Route 205 (65%)",""],
+["Gastrodon","Evolve Shellos (Lv. 30)",""],
+["Drifloon","Valley Windworks (Static - Fridays)",""],
+["Drifblim","Evolve Drifloon (Lv. 28)",""],
+["Buneary","Eterna Forest (24%)",""],
+["Lopunny","Evolve Buneary (Max Happiness)",""],
+["Rotom","Old Chateau (Static)",""],
+["Bronzor","Wayward Cave (30%)",""],
+["Bronzong","Evolve Bronzor (Lv. 33)",""],
+["Gible","Wayward Cave Hidden B1F (20%)",""],
+["Gabite","Evolve Gible (Lv. 24)",""],
+["Garchomp","Evolve Gabite (Lv. 48)",""],
+["Cleffa","Mt. Coronet Route 211 Side (Morning/Night - 10%)",""],
+["Clefairy","Evolve Cleffa (Max Happiness)",""],
+["Clefable","Evolve Clefairy (Moon Stone)",""],
+["Zangoose","Route 208 (Ruby Cartridge - 8%)",""],
+["Eevee","Hearthome City (Gift - Bebe)",""],
+["Leafeon","Evolve Eevee (Moss Rock in Eterna Forest)",""],
+["Spiritomb","Route 209 (Static)",""],
+["Meditite","Route 211 (35%)",""],
+["Medicham","Evolve Meditite (Lv. 37)",""],
+["Chingling","Route 211 (10%)",""],
+["Chimecho","Evolve Chingling (Max Happiness at Night)",""],
+["Tyrogue","Route 211 (PokéRadar)","Catch two for the branching evolutions"],
+["Hitmonlee","Evolve Tyrogue (Lv. 20 with ATK higher than DEF)",""],
+["Hitmontop","Evolve Tyrogue (Lv. 20 with equal ATK and DEF)",""],
+["Hippopotas","Ruin Maniac's Cave (5%)",""],
+["Hippowdon","Evolve Hippopotas (Lv. 34)",""],
+["Lunatone","Lake Valor (Ruby Cartridge - 8%)",""],
+["Chatot","Route 213 (Morning/Day - 20%)",""],
+["Croagunk","Route 212 (10%)",""],
+["Toxicroak","Evolve Croagunk (Lv. 37)",""],
+["Pichu","Trophy Garden (30%)","Catch a second one for Alola"],
+["Pikachu","Evolve Pichu (Max Happiness)",""],
+["Raichu","Evolve Pikachu (Thunder Stone)",""],
+["Snover","Route 216 (30%)",""],
+["Abomasnow","Evolve Snover (Lv. 40)",""],
+["Smoochum","Snowpoint Temple (10%)",""],
+["Jynx","Evolve Smoochum (Lv. 30)",""],
+["Finneon","Route 218 (Good Rod - 35%)",""],
+["Lumineon","Evolve Finneon (Lv. 31)",""],
+["Riolu","Iron Island (Gift)",""],
+["Lucario","Evolve Riolu (Max Happiness at Daytime)",""],
+["Mantyke","Route 223 (10%)",""],
+["Mantine","Evolve Mantyke (Level with Remoraid in Party)",""],
+["Dialga","Spear Pillar (Static)",""],
+["Palkia","Spear Pillar (Static)",""],
+["Giratina","Distortion World (Static)",""],
+["Uxie","Lake Acuity (Static)",""],
+["Mesprit","Roaming",""],
+["Azelf","Lake Valor (Static)",""],
+["Regigigas","Snowpoint Temple (Static)",""],
+["Surskit","Route 229 (Surf - 95%)",""],
+["Masquerain","Evolve Surskit (Lv. 22)",""],
+["Igglybuff","Trophy Garden (Special)","Save before interacting with Mr. Backlot, reset if not mentioned"],
+["Jigglypuff","Evolve Igglybuff (Max Happiness)",""],
+["Wigglytuff","Evolve Jigglypuff (Moon Stone)",""],
+["Mime Jr.","Trophy Garden (Special)","Save before interacting with Mr. Backlot, reset if not mentioned"],
+["Mr. Mime","Evolve Mime Jr. (Level with Mimic)",""],
+["Bonsly","Trophy Garden (Special)","Save before interacting with Mr. Backlot, reset if not mentioned"],
+["Sudowoodo","Evolve Bonsly (Level with Mimic)",""],
+["Cresselia","Roaming",""],
+["Heatran","Stark Mountain (Static)",""],
+["Shaymin","Seabreak Path (Static)",""],
+["Darkrai","Newmoon Island (Static)",""],
+["Arceus","Hall of Origin (Static)",""],
+["Phione","Event (PKHeX - Post-Elite Four)",""],
+["Manaphy","Event (PKHeX - Egg, Post-Elite Four)",""]
+]},
+
+{id:"ss", title:"Gen 4.5 — Pokémon Soul Silver", mons:[
+["Totodile","New Bark Town (Gift - Starter)",""],
+["Croconaw","Evolve Totodile (Lv. 18)",""],
+["Feraligatr","Evolve Croconaw (Lv. 30)",""],
+["Cherubi","National Park (Special Headbutt)",""],
+["Cherrim","Evolve Cherubi (Lv. 25)",""],
+["Burmy","Route 38 (Special Headbutt)","Catch two for the branching evolutions"],
+["Wormadam","Evolve Burmy (Lv. 20, female only)",""],
+["Mothim","Evolve Burmy (Lv. 20, male only)",""],
+["Treecko","Silph Co. (Gift - Post-Red)",""],
+["Grovyle","Evolve Treecko (Lv. 16)",""],
+["Sceptile","Evolve Grovyle (Lv. 36)",""]
+]},
+
+{id:"w", title:"Gen 5 — Pokémon White", mons:[
+["Snivy","Nuvema Town (Gift - Starter)",""],
+["Servine","Evolve Snivy (Lv. 17)",""],
+["Serperior","Evolve Servine (Lv. 36)",""],
+["Patrat","Route 1 (50%)",""],
+["Watchog","Evolve Patrat (Lv. 20)",""],
+["Lillipup","Route 1 (50%)",""],
+["Herdier","Evolve Lillipup (Lv. 16)",""],
+["Stoutland","Evolve Herdier (Lv. 32)",""],
+["Audino","Route 1 (Shaking Grass - 100%)",""],
+["Purrloin","Route 2 (20%)",""],
+["Liepard","Evolve Purrloin (Lv. 20)",""],
+["Pansear","Dreamyard (Gift)",""],
+["Simisear","Evolve Pansear (Fire Stone)",""],
+["Munna","Dreamyard (20%)",""],
+["Musharna","Evolve Munna (Moon Stone)",""],
+["Pidove","Route 3 (40%)",""],
+["Tranquill","Evolve Pidove (Lv. 21)",""],
+["Unfezant","Evolve Tranquill (Lv. 32)",""],
+["Blitzle","Route 3 (20%)",""],
+["Zebstrika","Evolve Blitzle (Lv. 27)",""],
+["Roggenrola","Wellspring Cave 1F (50%)",""],
+["Boldore","Evolve Roggenrola (Lv. 25)",""],
+["Gigalith","Evolve Boldore (Trade)",""],
+["Woobat","Wellspring Cave 1F (50%)",""],
+["Swoobat","Evolve Woobat (Max Happiness)",""],
+["Drilbur","Wellspring Cave 1F (Ground Shaking Spots - 100%)",""],
+["Excadrill","Evolve Drilbur (Lv. 31)",""],
+["Timburr","Pinwheel Forest Outside (20%)",""],
+["Gurdurr","Evolve Timburr (Lv. 25)",""],
+["Conkeldurr","Evolve Gurdurr (Trade)",""],
+["Tympole","Pinwheel Forest Outside (40%)",""],
+["Palpitoad","Evolve Tympole (Lv. 25)",""],
+["Seismitoad","Evolve Palpitoad (Lv. 36)",""],
+["Throh","Pinwheel Forest Outside (10%)",""],
+["Sawk","Pinwheel Forest Outside (Shaking Grass Spots - 5%)",""],
+["Pansage","Pinwheel Forest Inside (Shaking Grass Spots - 10%)",""],
+["Simisage","Evolve Pansage (Leaf Stone)",""],
+["Panpour","Pinwheel Forest Inside (Shaking Grass Spots - 10%)",""],
+["Simipour","Evolve Panpour (Water Stone)",""],
+["Sewaddle","Pinwheel Forest Inside (35%)",""],
+["Swadloon","Evolve Sewaddle (Lv. 20)",""],
+["Leavanny","Evolve Swadloon (Max Happiness)",""],
+["Venipede","Pinwheel Forest Inside (15%)",""],
+["Whirlipede","Evolve Venipede (Lv. 22)",""],
+["Scolipede","Evolve Whirlipede (Lv. 30)",""],
+["Petilil","Pinwheel Forest Inside (35%)",""],
+["Lilligant","Evolve Petilil (Sun Stone)",""],
+["Victini","Liberty Garden (Static)",""],
+["Sandile","Route 4 (40%)",""],
+["Krokorok","Evolve Sandile (Lv. 29)",""],
+["Krookodile","Evolve Krokorok (Lv. 40)",""],
+["Darumaka","Route 4 (40%)",""],
+["Darmanitan","Evolve Darumaka (Lv. 35)",""],
+["Scraggy","Route 4 (20%)",""],
+["Scrafty","Evolve Scraggy (Lv. 39)",""],
+["Maractus","Desert Resort (10%)",""],
+["Dwebble","Desert Resort (10%)",""],
+["Crustle","Evolve Dwebble (Lv. 34)",""],
+["Sigilyph","Desert Resort (10%)",""],
+["Yamask","Relic Castle (50%)",""],
+["Cofagrigus","Evolve Yamask (Lv. 34)",""],
+["Archen","Nacrene City (Gift - Revive Plume Fossil)",""],
+["Archeops","Evolve Archen (Lv. 37)",""],
+["Trubbish","Route 16 (20%)",""],
+["Garbodor","Evolve Trubbish (Lv. 36)",""],
+["Minccino","Route 16 (30%)",""],
+["Cinccino","Evolve Minccino (Shiny Stone)",""],
+["Solosis","Route 16 (30%)",""],
+["Duosion","Evolve Solosis (Lv. 32)",""],
+["Reuniclus","Evolve Duosion (Lv. 41)",""],
+["Emolga","Route 16 (Shaking Grass Spots - 10%)",""],
+["Ducklett","Driftveil Drawbridge (100%)",""],
+["Swanna","Evolve Ducklett (Lv. 35)",""],
+["Vanillite","Cold Storage (30%)",""],
+["Vanillish","Evolve Vanillite (Lv. 35)",""],
+["Vanilluxe","Evolve Vanillish (Lv. 47)",""],
+["Deerling","Route 6 (35%)",""],
+["Sawsbuck","Evolve Deerling (Lv. 34)",""],
+["Karrablast","Route 6 (25%)",""],
+["Escavalier","Evolve Karrablast (Trade with Shelmet)",""],
+["Foongus","Route 6 (15%)",""],
+["Amoonguss","Evolve Foongus (Lv. 39)",""],
+["Axew","Mistralton Cave 1F (20%)",""],
+["Fraxure","Evolve Axew (Lv. 38)",""],
+["Haxorus","Evolve Fraxure (Lv. 48)",""],
+["Joltik","Chargestone Cave 1F (39%)",""],
+["Galvantula","Evolve Joltik (Lv. 36)",""],
+["Ferroseed","Chargestone Cave 1F (20%)",""],
+["Ferrothorn","Evolve Ferroseed (Lv. 40)",""],
+["Klink","Chargestone Cave 1F (29%)",""],
+["Klang","Evolve Klink (Lv. 38)",""],
+["Klinklang","Evolve Klang (Lv. 49)",""],
+["Tynamo","Chargestone Cave 1F (2%)",""],
+["Eelektrik","Evolve Tynamo (Lv. 39)",""],
+["Eelektross","Evolve Eelektrik (Thunder Stone)",""],
+["Elgyem","Celestial Tower 3F (15%)",""],
+["Beheeyem","Evolve Elgyem (Lv. 42)",""],
+["Litwick","Celestial Tower 2F (100%)",""],
+["Lampent","Evolve Litwick (Lv. 41)",""],
+["Chandelure","Evolve Lampent (Dusk Stone)",""],
+["Cubchoo","Twist Mountain 1F (10%)",""],
+["Beartic","Evolve Cubchoo (Lv. 37)",""],
+["Cryogonal","Twist Mountain 1F (1%)",""],
+["Frillish","Route 4 (Surf - 100%)",""],
+["Jellicent","Evolve Frillish (Lv. 40)",""],
+["Cobalion","Mistralton Cave (Static)",""],
+["Virizion","Pinwheel Forest Inside (Static)",""],
+["Shelmet","Icirrus City (Spring/Summer - 40%)",""],
+["Accelgor","Evolve Shelmet (Trade with Karrablast)",""],
+["Stunfisk","Icirrus City (Spring/Summer - 20%)",""],
+["Basculin","Dragonspiral Tower Entrance (Surf - 100%)",""],
+["Mienfoo","Dragonspiral Tower Entrance (30%)",""],
+["Mienshao","Evolve Mienfoo (Lv. 50)",""],
+["Druddigon","Dragonspiral Tower Entrance (10%)",""],
+["Golett","Dragonspiral Tower 2F (100%)",""],
+["Golurk","Evolve Golett (Lv. 43)",""],
+["Pawniard","Route 9 (20%)",""],
+["Bisharp","Evolve Pawniard (Lv. 52)",""],
+["Bouffalant","Route 10 (20%)",""],
+["Rufflet","Route 10 (30%)",""],
+["Braviary","Evolve Rufflet (Lv. 54)",""],
+["Heatmor","Victory Road Outside (45%)",""],
+["Durant","Victory Road 1F (40%)",""],
+["Deino","Victory Road 1F (20%)",""],
+["Zweilous","Evolve Deino (Lv. 50)",""],
+["Hydreigon","Evolve Zweilous (Lv. 64)",""],
+["Terrakion","Trial Chamber (Static)",""],
+["Zekrom","N's Castle (Static)","Goes to Dragonspiral Tower 7F if party and boxes are full"],
+["Combee","Route 12 (20%)",""],
+["Vespiquen","Evolve Combee (Lv. 21, female only)",""],
+["Kyurem","Giant Chasm (Static)",""],
+["Feebas","Route 1 (Shaking Fishing Spots - 60%)",""],
+["Milotic","Evolve Feebas (Trade holding Prism Scale)",""],
+["Alomomola","Route 17 (Surf - 100%)",""],
+["Larvesta","Route 18 (Gift - Egg)",""],
+["Volcarona","Evolve Larvesta (Lv. 59)",""],
+["Thundurus","Roaming",""],
+["Keldeo","Event (PKHeX - Post-Elite Four)",""]
+]},
+
+{id:"b2", title:"Gen 5.5 — Pokémon Black 2", mons:[
+["Tepig","Aspertia City (Gift - Starter)",""],
+["Pignite","Evolve Tepig (Lv. 17)",""],
+["Emboar","Evolve Pignite (Lv. 36)",""],
+["Azurill","Floccesy Ranch (20%)",""],
+["Marill","Evolve Azurill (Max Happiness)",""],
+["Azumarill","Evolve Marill (Lv. 18)",""],
+["Cottonee","Castelia City Park (35%)",""],
+["Whimsicott","Evolve Cottonee (Sun Stone)",""],
+["Eevee","Castelia City Park (5%)","Catch three more for branching evolutions and a fourth one for Kalos"],
+["Jolteon","Evolve Eevee (Thunder Stone)",""],
+["Espeon","Evolve Eevee (Max Happiness at Daytime)",""],
+["Zorua","Driftveil City (Gift)",""],
+["Zoroark","Evolve Zorua (Lv. 30)",""],
+["Gothita","Route 5 (30%)",""],
+["Gothorita","Evolve Gothita (Lv. 32)",""],
+["Gothitelle","Evolve Gothorita (Lv. 41)",""],
+["Turtwig","Lostlorn Forest (PKHeX - Egg)",""],
+["Grotle","Evolve Turtwig (Lv. 18)",""],
+["Torterra","Evolve Grotle (Lv. 32)",""],
+["Glaceon","Evolve Eevee (Ice Rock in Twist Mountain)",""],
+["Skorupi","Reversal Mountain Outside (30%)",""],
+["Drapion","Evolve Skorupi (Lv. 40)",""],
+["Carnivine","Route 18 (10%)",""],
+["Vullaby","Route 23 (5%)",""],
+["Mandibuzz","Evolve Vullaby (Lv. 54)",""],
+["Tirtouga","Nacrene City (Gift - Revive Shell Fossil)",""],
+["Carracosta","Evolve Tirtouga (Lv. 37)",""],
+["Happiny","Nacrene City/Route 3 Gate (Gift - Egg)",""],
+["Chansey","Evolve Happiny (Level holding Oval Stone at Daytime)",""],
+["Blissey","Evolve Chansey (Max Happiness)",""],
+["Reshiram","Dragonspiral Tower 7F (Static)",""],
+["Meloetta","Event (PKHeX - Post-Elite Four)",""],
+["Genesect","Event (PKHeX - Post-Elite Four)",""]
+]},
+
+{id:"x", title:"Gen 6 — Pokémon X", mons:[
+["Chespin","Aquacorde Town (Gift - Starter)",""],
+["Quilladin","Evolve Chespin (Lv. 16)",""],
+["Chesnaught","Evolve Quilladin (Lv. 36)",""],
+["Sylveon","Evolve Eevee (Level with Fairy-type move)",""],
+["Bunnelby","Route 2 (20%)",""],
+["Diggersby","Evolve Bunnelby (Lv. 20)",""],
+["Fletchling","Route 2 (20%)",""],
+["Fletchinder","Evolve Fletchling (Lv. 17)",""],
+["Talonflame","Evolve Fletchinder (Lv. 35)",""],
+["Scatterbug","Route 2 (20%)",""],
+["Spewpa","Evolve Scatterbug (Lv. 09)",""],
+["Vivillon","Evolve Spewpa (Lv. 12)",""],
+["Litleo","Route 22",""],
+["Pyroar","Evolve Litleo (Lv. 35)",""],
+["Flabébé","Route 4 (30%)",""],
+["Floette","Evolve Flabébé (Lv. 19)",""],
+["Florges","Evolve Floette (Shiny Stone)",""],
+["Skiddo","Route 5 (10%)",""],
+["Gogoat","Evolve Skiddo (Lv. 32)",""],
+["Pancham","Route 5 (10%)",""],
+["Pangoro","Evolve Pancham (Lv. 32 with Dark-type Pokémon in party)",""],
+["Furfrou","Route 5 (20%)",""],
+["Swirlix","Route 7 (5%)",""],
+["Slurpuff","Evolve Swirlix (Trade holding Whipped Dream)",""],
+["Espurr","Route 6 (20%)",""],
+["Meowstic","Evolve Espurr (Lv. 25)",""],
+["Honedge","Route 6 (15%)",""],
+["Doublade","Evolve Honedge (Lv. 35)",""],
+["Aegislash","Evolve Doublade (Dusk Stone)",""],
+["Inkay","Route 8 (15%)",""],
+["Malamar","Evolve Inkay (Lv. 30 with 3DS upside-down)",""],
+["Binacle","Route 8 (Rock Smash - 34%)",""],
+["Barbaracle","Evolve Binacle (Lv. 39)",""],
+["Clauncher","Route 8 (Good Rod - 25%)",""],
+["Clawitzer","Evolve Clauncher (Lv. 37)",""],
+["Amaura","Ambrette Town (Gift - Revive Sail Fossil)",""],
+["Aurorus","Evolve Amaura (Lv. 39)",""],
+["Helioptile","Route 9 (15%)",""],
+["Heliolisk","Evolve Helioptile (Sun Stone)",""],
+["Hawlucha","Route 10 (20%)",""],
+["Stunky","Route 11 (10%)",""],
+["Skuntank","Evolve Stunky (Lv. 34)",""],
+["Dedenne","Route 11 (5%)",""],
+["Carbink","Reflection Cave 1F (10%)",""],
+["Klefki","Route 16 (10%)",""],
+["Phantump","Route 16 (10%)",""],
+["Trevenant","Evolve Phantump (Trade)",""],
+["Pumpkaboo","Route 16 (10%)",""],
+["Gourgeist","Evolve Pumpkaboo (Trade)",""],
+["Goomy","Route 14 (10%)",""],
+["Sliggoo","Evolve Goomy (Lv. 40)",""],
+["Goodra","Evolve Sliggoo (Lv. 50 in the rain)",""],
+["Bergmite","Frost Cavern (20%)",""],
+["Avalugg","Evolve Bergmite (Lv. 37)",""],
+["Noibat","Victory Road (Shaking Spots)",""],
+["Noivern","Evolve Noibat (Lv. 48)",""],
+["Xerneas","Team Flare Secret HQ (Static)",""],
+["Diancie","Event (PKHeX - Post-Elite Four)",""],
+["Hoopa","Event (PKHeX - Post-Elite Four)",""],
+["Volcanion","Event (PKHeX - Post-Elite Four)",""]
+]},
+
+{id:"or", title:"Gen 6.5 — Pokémon Omega Ruby", mons:[
+["Mudkip","Route 101 (Gift - Starter)",""],
+["Marshtomp","Evolve Mudkip (Lv. 16)",""],
+["Swampert","Evolve Marshtomp (Lv. 36)",""],
+["Chimchar","Route 101 (Gift - Post-Elite Four)",""],
+["Monferno","Evolve Chimchar (Lv. 14)",""],
+["Infernape","Evolve Monferno (Lv. 36)",""],
+["Fennekin","Lavaridge Town (PKHeX - Egg)",""],
+["Braixen","Evolve Fennekin (Lv. 16)",""],
+["Delphox","Evolve Braixen (Lv. 36)",""],
+["Froakie","Abandoned Ship (PKHeX - Egg)",""],
+["Frogadier","Evolve Froakie (Lv. 16)",""],
+["Greninja","Evolve Frogadier (Lv. 36)",""],
+["Skrelp","Route 105 (Postgame DexNav)",""],
+["Dragalge","Evolve Skrelp (Lv. 48)",""],
+["Glameow","Mirage Forest East of Mossdeep (30%)",""],
+["Purugly","Evolve Glameow (Lv. 38)",""],
+["Tornadus","Roaming in the Sky",""],
+["Landorus","Roaming in the Sky (requires Tornadus and Thundurus)",""]
+]},
+
+{id:"um", title:"Gen 7 — Pokémon Ultra Moon", mons:[
+["Popplio","Route 1 (Gift - Starter)",""],
+["Brionne","Evolve Popplio (Lv. 17)",""],
+["Primarina","Evolve Brionne (Lv. 34)",""],
+["Marowak (Alola)","Evolve Cubone (Lv. 28 at Night)",""],
+["Raichu (Alola)","Evolve Pikachu (Thunder Stone)",""],
+["Exeggutor (Alola)","Evolve Exeggcute (Leaf Stone)",""],
+["Pikipek","Route 1 (20%)",""],
+["Trumbeak","Evolve Pikipek (Lv. 14)",""],
+["Toucannon","Evolve Trumbeak (Lv. 28)",""],
+["Yungoos","Route 1 (Day - 20%)",""],
+["Gumshoos","Evolve Yungoos (Lv. 20 at Daytime)",""],
+["Grubbin","Route 1 (15%)",""],
+["Charjabug","Evolve Grubbin (Lv. 20)",""],
+["Vikavolt","Evolve Charjabug (Level at Blush Mountain)",""],
+["Rattata (Alola)","Route 1 (Night - 20%)",""],
+["Raticate (Alola)","Evolve Rattata (Lv. 20 at Night)",""],
+["Munchlax","Route 1 Lower (10%)",""],
+["Snorlax","Evolve Munchlax (Max Happiness)",""],
+["Rockruff","Route 1 Lower (10%)",""],
+["Lycanroc","Evolve Rockruff (Lv. 25, time of day decides form)",""],
+["Meowth (Alola)","Trainer's School (50%)",""],
+["Persian (Alola)","Evolve Meowth (Max Happiness)",""],
+["Grimer (Alola)","Trainer's School (10%)",""],
+["Muk (Alola)","Evolve Grimer (Lv. 38)",""],
+["Rowlet","Ten Carat Hill (PKHeX - Egg)",""],
+["Dartrix","Evolve Rowlet (Lv. 17)",""],
+["Decidueye","Evolve Dartrix (Lv. 34)",""],
+["Crabrawler","Route 2 (Berry Trees)",""],
+["Crabominable","Evolve Crabrawler (Level at Mount Lanakila)",""],
+["Cutiefly","Route 2 Close to Pokémon Center (10%)",""],
+["Ribombee","Evolve Cutiefly (Lv. 25)",""],
+["Diglett (Alola)","Verdant Cavern (35%)",""],
+["Dugtrio (Alola)","Evolve Diglett (Lv. 26)",""],
+["Oricorio","Melemele Meadow (20%)",""],
+["Sandygast","Hano Beach (30%)",""],
+["Palossand","Evolve Sandygast (Lv. 42)",""],
+["Pyukumuku","Hano Beach (Surf - 30%)",""],
+["Mudbray","Route 4 (20%)",""],
+["Mudsdale","Evolve Mudbray (Lv. 30)",""],
+["Fomantis","Route 5 (20%)",""],
+["Lurantis","Evolve Fomantis (Lv. 34 at Daytime)",""],
+["Dewpider","Brooklet Hill Main Area (Day - 20%)",""],
+["Araquanid","Evolve Dewpider (Lv. 22)",""],
+["Morelull","Brooklet Hill Main Area (Night - 20%)",""],
+["Shiinotic","Evolve Morelull (Lv. 24)",""],
+["Passimian","Lush Jungle (PKHeX - Egg)",""],
+["Bounsweet","Lush Jungle (PKHeX - Egg)",""],
+["Steenee","Evolve Bounsweet (Lv. 18)",""],
+["Tsareena","Evolve Steenee (Level with Stomp)",""],
+["Comfey","Lush Jungle (10%)",""],
+["Oranguru","Lush Jungle (5%)",""],
+["Salandit","Wela Volcano Park (30%)",""],
+["Salazzle","Evolve Salandit (Lv. 33, female only)",""],
+["Wishiwashi","Route 7 (Fish - 40%)",""],
+["Stufful","Route 8 (10%)",""],
+["Bewear","Evolve Stufful (Lv. 27)",""],
+["Tyrunt","Fossil Restoration Center (Gift - Revive Jaw Fossil)",""],
+["Tyrantrum","Evolve Tyrunt (Lv. 39 at Daytime)",""],
+["Wimpod","Route 8/Dividing Peak Tunnel (Chase)",""],
+["Golisopod","Evolve Wimpod (Lv. 30)",""],
+["Mareanie","Route 9 (Fish - Corsola's SOS call)",""],
+["Toxapex","Evolve Mareanie (Lv. 38)",""],
+["Vulpix (Alola)","Mt. Hokulani (PKHeX - Egg)",""],
+["Ninetales (Alola)","Evolve Vulpix (Ice Stone)",""],
+["Minior","Mt. Hokulani (40%)",""],
+["Komala","Route 11 (30%)",""],
+["Turtonator","Blush Mountain (PKHeX - Egg)",""],
+["Elekid","Blush Mountain (10%)",""],
+["Electabuzz","Evolve Elekid (Lv. 30)",""],
+["Electivire","Evolve Electabuzz (Trade holding Electirizer)",""],
+["Togedemaru","Blush Mountain (10%)",""],
+["Bruxish","Route 13 (Special Fishing - 35%)",""],
+["Sandshrew (Alola)","Tapu Village (10%)",""],
+["Sandslash (Alola)","Evolve Sandshrew (Ice Stone)",""],
+["Mimikyu","Thrifty Megamart (5%)",""],
+["Litten","Aether Foundation (PKHeX - Egg)",""],
+["Torracat","Evolve Litten (Lv. 17)",""],
+["Incineroar","Evolve Torracat (Lv. 34)",""],
+["Dhelmise","Seafolk Village (Special Fishing - 35%)",""],
+["Oshawott","Poni Beach (PKHeX - Egg)",""],
+["Dewott","Evolve Oshawott (Lv. 17)",""],
+["Samurott","Evolve Dewott (Lv. 36)",""],
+["Jangmo-o","Vast Poni Canyon Top (5%)",""],
+["Hakamo-o","Evolve Jangmo-o (Lv. 35)",""],
+["Kommo-o","Evolve Hakamo-o (Lv. 45)",""],
+["Poipole","Ultra Megalopolis (Gift)",""],
+["Naganadel","Evolve Poipole (Level with Dragon Pulse)",""],
+["Nihilego","Ultra Deep Sea (Static)",""],
+["Pheromosa","Ultra Desert (Static)",""],
+["Xurkitree","Ultra Plant (Static)",""],
+["Celesteela","Ultra Crater (Static)",""],
+["Guzzlord","Ultra Ruin (Static)",""],
+["Yveltal","Ultra Space Wilds Forest (Static)",""],
+["Lunala","Mahalo Trail (Static)",""],
+["Cosmog","Lake of the Moone (Static - requires Lunala in party)","PKHeX - Change origin game to Ultra Sun"],
+["Cosmoem","Evolve Cosmog (Lv. 43)",""],
+["Solgaleo","Evolve Cosmoem",""],
+["Tapu Koko","Ruins of Conflict (Static)",""],
+["Tapu Lele","Ruins of Life (Static)",""],
+["Tapu Bulu","Ruins of Abundance (Static)",""],
+["Tapu Fini","Ruins of Hope (Static)",""],
+["Drampa","Mt. Lanakila Cave (10%)",""],
+["Necrozma","Mt. Lanakila Crater (Static)",""],
+["Magearna","Event (PKHeX - Post-Elite Four)",""],
+["Marshadow","Event (PKHeX - Post-Elite Four)",""],
+["Zeraora","Event (PKHeX - Post-Elite Four)",""],
+["Buzzwole","Event (PKHeX - Post-Elite Four)",""],
+["Kartana","Event (PKHeX - Post-Elite Four)",""],
+["Blacephalon","Event (PKHeX - Post-Elite Four)",""],
+["Type: Null","Ancient Poni Path (Gift - Post-Elite Four)",""],
+["Stakataka","Poni Grove (Static)",""],
+["Silvally","Evolve Type: Null (Max Happiness)",""],
+["Zygarde","Resolution Cave (Static)",""],
+["Spritzee","Ula'Ula Meadow (PKHeX - Egg)",""],
+["Aromatisse","Evolve Spritzee (Trade holding Sachet)",""]
+]}
+];
+const GOAL_RUNS = [
+{ id:"y", title:"Gen 1 — Pokémon Yellow", sections:[
+  { id:"main", title:"Main Story Goals", items:[
+    ["Boulder Badge — Defeat Brock at Pewter City","Level cap: 12"],
+    ["Cascade Badge — Defeat Misty at Cerulean City","Level cap: 21"],
+    ["Thunder Badge — Defeat Lt. Surge at Vermilion City","Level cap: 28"],
+    ["Rainbow Badge — Defeat Erika at Celadon City","Level cap: 32"],
+    ["Soul Badge — Defeat Koga at Fuchsia City","Level cap: 50"],
+    ["Marsh Badge — Defeat Sabrina at Saffron City","Level cap: 50"],
+    ["Volcano Badge — Defeat Blaine at Cinnabar Island","Level cap: 54"],
+    ["Earth Badge — Defeat Giovanni at Viridian City","Level cap: 55"],
+    ["Champion Title — Defeat the Elite Four and the Rival at Indigo Plateau","Level cap: 65"]
+  ]},
+  { id:"post", title:"Postgame Goals", items:[
+    ["Catch/evolve all Pokémon",""]
+  ]},
+  { id:"item", title:"Item Goals", items:[
+    ["Bike Voucher","Given by the Pokémon Fan Club chairman in Vermilion City"],
+    ["Bicycle","Trade for Bike Voucher"],
+    ["Itemfinder","Oak's aide, Route 11 (Catch 30 Pokémon)"],
+    ["Exp. All","Oak's aide, Route 15 (Catch 50 Pokémon)"],
+    ["Old Rod","Vermilion City — from the Fishing Guru in the house west of the Pokémon Center"],
+    ["Good Rod","Fuchsia City — from the Fishing Guru’s older brother"],
+    ["Super Rod","Route 12 — from the Fishing Guru’s younger brother, in the house on the bridge"]
+  ]},
+  { id:"hm", title:"HM Collection Goals", items:[
+    ["HM01 Cut","S.S. Anne — from the Captain (Cascade Badge to use it outside battle)"],
+    ["HM02 Fly","Route 16 — from the girl in the house, after defeating the Snorlax (Thunder Badge)"],
+    ["HM03 Surf","Safari Zone — from the man in the Secret House (Soul Badge)"],
+    ["HM04 Strength","Fuchsia City — from the Safari Zone Warden, after returning his Gold Teeth (Rainbow Badge)"],
+    ["HM05 Flash","Route 2 — from Oak’s aide once you’ve caught 10 Pokémon (Boulder Badge)"]
+  ]},
+  { id:"tm", title:"TM Collection Goals", items:[
+    ["TM01 Mega Punch",""],
+    ["TM02 Razor Wind",""],
+    ["TM03 Swords Dance",""],
+    ["TM04 Whirlwind",""],
+    ["TM05 Mega Kick",""],
+    ["TM06 Toxic",""],
+    ["TM07 Horn Drill",""],
+    ["TM08 Body Slam","Missable — collect on the S.S. Anne",1],
+    ["TM09 Take Down",""],
+    ["TM10 Double-Edge",""],
+    ["TM11 Bubblebeam",""],
+    ["TM12 Water Gun",""],
+    ["TM13 Ice Beam",""],
+    ["TM14 Blizzard",""],
+    ["TM15 Hyper Beam",""],
+    ["TM16 Pay Day",""],
+    ["TM17 Submission",""],
+    ["TM18 Counter",""],
+    ["TM19 Seismic Toss",""],
+    ["TM20 Rage",""],
+    ["TM21 Mega Drain",""],
+    ["TM22 Solarbeam",""],
+    ["TM23 Dragon Rage",""],
+    ["TM24 Thunderbolt",""],
+    ["TM25 Thunder",""],
+    ["TM26 Earthquake",""],
+    ["TM27 Fissure",""],
+    ["TM28 Dig",""],
+    ["TM29 Psychic",""],
+    ["TM30 Teleport",""],
+    ["TM31 Mimic",""],
+    ["TM32 Double Team",""],
+    ["TM33 Reflect",""],
+    ["TM34 Bide",""],
+    ["TM35 Metronome",""],
+    ["TM36 Self Destruct",""],
+    ["TM37 Egg Bomb",""],
+    ["TM38 Fire Blast",""],
+    ["TM39 Swift",""],
+    ["TM40 Skull Bash",""],
+    ["TM41 Softboiled",""],
+    ["TM42 Dream Eater",""],
+    ["TM43 Sky Attack",""],
+    ["TM44 Rest","Missable — collect on the S.S. Anne",1],
+    ["TM45 Thunder Wave",""],
+    ["TM46 Psywave",""],
+    ["TM47 Explosion",""],
+    ["TM48 Rock Slide",""],
+    ["TM49 Tri Attack",""],
+    ["TM50 Substitute",""]
+  ]}
+]},
+{ id:"c", title:"Gen 2 — Pokémon Crystal", sections:[
+  { id:"main", title:"Main Story Goals", items:[
+    ["Zephyr Badge — Defeat Falkner at Violet City","Level cap: 9"],
+    ["Hive Badge — Defeat Bugsy at Azalea Town","Level cap: 16"],
+    ["Plain Badge — Defeat Whitney at Goldenrod City","Level cap: 20"],
+    ["Fog Badge — Defeat Morty at Ecruteak City","Level cap: 25"],
+    ["Storm Badge — Defeat Chuck at Cianwood City","Level cap: 30"],
+    ["Mineral Badge — Defeat Jasmine at Olivine City","Level cap: 35"],
+    ["Glacier Badge — Defeat Pryce at Mahogany Town","Level cap: 35"],
+    ["Rising Badge — Defeat Clair at Blackthorn City","Level cap: 40"],
+    ["Champion Title — Defeat the Elite Four and Lance at Indigo Plateau","Level cap: 50"],
+    ["Boulder Badge — Defeat Brock at Pewter City","Level cap: 50"],
+    ["Cascade Badge — Defeat Misty at Cerulean City","Level cap: 50"],
+    ["Thunder Badge — Defeat Lt. Surge at Vermilion City","Level cap: 50"],
+    ["Rainbow Badge — Defeat Erika at Celadon City","Level cap: 50"],
+    ["Soul Badge — Defeat Janine at Fuchsia City","Level cap: 50"],
+    ["Marsh Badge — Defeat Sabrina at Saffron City","Level cap: 50"],
+    ["Volcano Badge — Defeat Blaine at Seafoam Islands","Level cap: 50"],
+    ["Earth Badge — Defeat Blue at Viridian City","Level cap: 58"],
+    ["Defeat Red at Mt. Silver","Level cap: 81"]
+  ]},
+  { id:"post", title:"Postgame Goals", items:[
+    ["Clear the Battle Tower challenge","Simply win the first string of seven matches; repetition is not needed"],
+    ["Catch/evolve all Pokémon",""]
+  ]},
+  { id:"item", title:"Item Goals", items:[
+    ["Map Card (Pokégear upgrade)","Cherrygrove City — from the old man who shows you around"],
+    ["Radio Card (Pokégear upgrade)","Goldenrod City Radio Tower, 1F — pass the quiz"],
+    ["Bicycle","Goldenrod City Bike Shop — given free by the owner"],
+    ["Itemfinder","House next to Ecruteak Gym"],
+    ["Red Scale","Defeat/catch the Red Gyarados at the Lake of Rage"],
+    ["Exp. Share","Trade the Red Scale to Mr. Pokémon on Route 30"],
+    ["Pass (Magnet Train Pass)","Return Copycat’s Lost Item (from the Pokémon Fan Club in Vermilion City) in Saffron City; the Power Plant must be fixed first"],
+    ["Old Rod","Route 32 — from the Fisherman in the Pokémon Center"],
+    ["Good Rod","Olivine City — from the man in the house by the Poké Mart"],
+    ["Super Rod","Route 12 — from the Fisherman in the house"]
+  ]},
+  { id:"hm", title:"HM Collection Goals", items:[
+    ["HM01 Cut","Ilex Forest — bring back the runaway Farfetch’d (Hive Badge to use it outside battle)"],
+    ["HM02 Fly","Cianwood City — from Chuck’s wife, after beating Chuck (Storm Badge)"],
+    ["HM03 Surf","Ecruteak City — from the Dance Theater director, after beating the Kimono Girls (Fog Badge)"],
+    ["HM04 Strength","Olivine City — house next to the Pokémon Center (Plain Badge)"],
+    ["HM05 Flash","Sprout Tower, 3F — defeat the head Sage (Zephyr Badge)"],
+    ["HM06 Whirlpool","Team Rocket HQ, Mahogany Town (Glacier Badge)"],
+    ["HM07 Waterfall","Ice Path (Rising Badge)"]
+  ]},
+  { id:"tm", title:"TM Collection Goals", items:
+    "TM01 DynamicPunch|TM02 Headbutt|TM03 Curse|TM04 Rollout|TM05 Roar|TM06 Toxic|TM07 Zap Cannon|TM08 Rock Smash|TM09 Psych Up|TM10 Hidden Power|TM11 Sunny Day|TM12 Sweet Scent|TM13 Snore|TM14 Blizzard|TM15 Hyper Beam|TM16 Icy Wind|TM17 Protect|TM18 Rain Dance|TM19 Giga Drain|TM20 Endure|TM21 Frustration|TM22 SolarBeam|TM23 Iron Tail|TM24 Dragon Breath|TM25 Thunder|TM26 Earthquake|TM27 Return|TM28 Dig|TM29 Psychic|TM30 Shadow Ball|TM31 Mud-Slap|TM32 Double Team|TM33 Ice Punch|TM34 Swagger|TM35 Sleep Talk|TM36 Sludge Bomb|TM37 Sandstorm|TM38 Fire Blast|TM39 Swift|TM40 Defense Curl|TM41 ThunderPunch|TM42 Dream Eater|TM43 Detect|TM44 Rest|TM45 Attract|TM46 Thief|TM47 Steel Wing|TM48 Fire Punch|TM49 Fury Cutter|TM50 Nightmare".split("|").map(n=>[n,""])
+  }
+]},
+{ id:"e", title:"Gen 3 — Pokémon Emerald", sections:[
+  { id:"main", title:"Main Story Goals", items:[
+    ["Stone Badge — Defeat Roxanne at Rustboro City","Level cap: 15"],
+    ["Knuckle Badge — Defeat Brawly at Dewford Town","Level cap: 19"],
+    ["Dynamo Badge — Defeat Wattson at Mauville City","Level cap: 24"],
+    ["Heat Badge — Defeat Flannery at Lavaridge Town","Level cap: 29"],
+    ["Balance Badge — Defeat Norman at Petalburg City","Level cap: 31"],
+    ["Feather Badge — Defeat Winona at Fortree City","Level cap: 33"],
+    ["Mind Badge — Defeat Tate & Liza at Mossdeep City","Level cap: 42"],
+    ["Rain Badge — Defeat Juan at Sootopolis City","Level cap: 46"],
+    ["Champion Title — Defeat the Elite Four and Wallace at Ever Grande City","Level cap: 58"]
+  ]},
+  { id:"front", title:"Battle Frontier", items:[
+    ["Battle Factory — Silver Knowledge Symbol","Win 21 in a row, then beat Factory Head Noland"],
+    ["Battle Factory — Gold Knowledge Symbol","Win 42 in a row, then beat Factory Head Noland again"],
+    ["Battle Dome — Silver Tactics Symbol","Win 5 tournaments in a row, then beat Dome Ace Tucker"],
+    ["Battle Dome — Gold Tactics Symbol","Win 10 tournaments in a row, then beat Dome Ace Tucker again"],
+    ["Battle Pike — Silver Luck Symbol","Win 14 rooms in a row, then beat Pike Queen Lucy"],
+    ["Battle Pike — Gold Luck Symbol","Win 70 rooms in a row, then beat Pike Queen Lucy again"],
+    ["Battle Tower — Silver Ability Symbol","Win 35 in a row, then beat Salon Maiden Anabel"],
+    ["Battle Tower — Gold Ability Symbol","Win 70 in a row, then beat Salon Maiden Anabel again"],
+    ["Battle Arena — Silver Guts Symbol","Win 28 in a row, then beat Arena Tycoon Greta"],
+    ["Battle Arena — Gold Guts Symbol","Win 56 in a row, then beat Arena Tycoon Greta again"],
+    ["Battle Palace — Silver Spirits Symbol","Win 21 in a row, then beat Palace Maven Spenser"],
+    ["Battle Palace — Gold Spirits Symbol","Win 42 in a row, then beat Palace Maven Spenser again"],
+    ["Battle Pyramid — Silver Brave Symbol","Win 21 floors in a row, then beat Pyramid King Brandon"],
+    ["Battle Pyramid — Gold Brave Symbol","Win 70 floors in a row, then beat Pyramid King Brandon again"]
+  ]},
+  { id:"post", title:"Postgame Goals", items:[
+    ["Trainer Hill — Normal Mode","Opens after the Elite Four. Under 12 minutes earns the top prize: TM11 Sunny Day"],
+    ["Trainer Hill — Variety Mode","Under 12 minutes earns the top prize: Elixir"],
+    ["Trainer Hill — Unique Mode","Under 12 minutes earns the top prize: TM19 Giga Drain"],
+    ["Trainer Hill — Expert Mode","Under 12 minutes earns the top prize: TM31 Brick Break"],
+    ["Catch/evolve all Pokémon",""]
+  ]},
+  { id:"side", title:"Side Facilities", items:[
+    ["Trick House — Puzzle 1: Cut Maze","Prize: Rare Candy"],
+    ["Trick House — Puzzle 2: Hole Maze","Prize: Timer Ball"],
+    ["Trick House — Puzzle 3: Door Maze","Prize: Hard Stone"],
+    ["Trick House — Puzzle 4: Strength Maze","Prize: Smoke Ball"],
+    ["Trick House — Puzzle 5: Trivia Quiz","Prize: TM12 Taunt"],
+    ["Trick House — Puzzle 6: Angled Door Maze","Prize: Magnet"],
+    ["Trick House — Puzzle 7: Rotating Maze","Prize: PP Max"],
+    ["Trick House — Puzzle 8: Sliding Maze","Prize: Red or Blue Tent (your choice)"],
+    ["Master Rank — Cool Contest","Lilycove City Contest Hall. The same Pokémon must win Normal, Super and Hyper Rank first"],
+    ["Master Rank — Beauty Contest",""],
+    ["Master Rank — Cute Contest",""],
+    ["Master Rank — Smart Contest",""],
+    ["Master Rank — Tough Contest",""]
+  ]},
+  { id:"item", title:"Item Goals", items:[
+    ["Letter","Rustboro City — from the Devon Corp president, to deliver to Steven"],
+    ["Devon Goods","Rusturf Tunnel — recover them from the thief, then return them to Devon in Rustboro City"],
+    ["Go-Goggles","Lavaridge Town — from your rival (needed to cross the Route 111 desert)"],
+    ["Devon Scope","Route 120 — from Steven, after the invisible Kecleon"],
+    ["Wailmer Pail","Route 104 — Pretty Petal Flower Shop"],
+    ["Mach Bike","Mauville City, Rydel’s Cycles — free; you can swap it for the Acro Bike"],
+    ["Acro Bike","Mauville City, Rydel’s Cycles — free; you can swap it for the Mach Bike"],
+    ["Pokéblock Case","Lilycove City Contest Hall — from the receptionist on the left"],
+    ["Old Rod","Dewford Town — from the fisherman"],
+    ["Good Rod","Route 118 — from the fisherman"],
+    ["Super Rod","Mossdeep City — from the fisherman"],
+    ["Scanner","Abandoned Ship (optional) — trade it at Slateport Harbor for a Deep Sea Tooth or Scale"]
+  ]},
+  { id:"hm", title:"HM Collection Goals", items:[
+    ["HM01 Cut","Rustboro City — from the Cutter in the house west of the Pokémon Center (Stone Badge to use it outside battle)"],
+    ["HM02 Fly","Route 119 — from your rival, after the battle (Feather Badge)"],
+    ["HM03 Surf","Petalburg City Gym — from Wally’s father, after beating Norman (Balance Badge)"],
+    ["HM04 Strength","Rusturf Tunnel — from Wanda’s boyfriend, after breaking the rock with Rock Smash (Heat Badge)"],
+    ["HM05 Flash","Granite Cave, 1F — from the Hiker (Knuckle Badge)"],
+    ["HM06 Rock Smash","Mauville City — from the man in the southeast house (Dynamo Badge)"],
+    ["HM07 Waterfall","Sootopolis City — from Wallace outside the Gym (Rain Badge)"],
+    ["HM08 Dive","Mossdeep City — from Steven (Mind Badge)"]
+  ]},
+  { id:"tm", title:"TM Collection Goals", items:
+    "TM01 Focus Punch|TM02 Dragon Claw|TM03 Water Pulse|TM04 Calm Mind|TM05 Roar|TM06 Toxic|TM07 Hail|TM08 Bulk Up|TM09 Bullet Seed|TM10 Hidden Power|TM11 Sunny Day|TM12 Taunt|TM13 Ice Beam|TM14 Blizzard|TM15 Hyper Beam|TM16 Light Screen|TM17 Protect|TM18 Rain Dance|TM19 Giga Drain|TM20 Safeguard|TM21 Frustration|TM22 SolarBeam|TM23 Iron Tail|TM24 Thunderbolt|TM25 Thunder|TM26 Earthquake|TM27 Return|TM28 Dig|TM29 Psychic|TM30 Shadow Ball|TM31 Brick Break|TM32 Double Team|TM33 Reflect|TM34 Shock Wave|TM35 Flamethrower|TM36 Sludge Bomb|TM37 Sandstorm|TM38 Fire Blast|TM39 Rock Tomb|TM40 Aerial Ace|TM41 Torment|TM42 Facade|TM43 Secret Power|TM44 Rest|TM45 Attract|TM46 Thief|TM47 Steel Wing|TM48 Skill Swap|TM49 Snatch|TM50 Overheat".split("|").map(n=>[n,""])
+  }
+]},
+{ id:"lg", title:"Gen 3 — Pokémon Leaf Green", sections:[
+  { id:"main", title:"Main Story Goals", items:[
+    ["Boulder Badge — Defeat Brock at Pewter City","Level cap: 14"],
+    ["Cascade Badge — Defeat Misty at Cerulean City","Level cap: 21"],
+    ["Thunder Badge — Defeat Lt. Surge at Vermilion City","Level cap: 24"],
+    ["Rainbow Badge — Defeat Erika at Celadon City","Level cap: 29"],
+    ["Soul Badge — Defeat Koga at Fuchsia City","Level cap: 43"],
+    ["Marsh Badge — Defeat Sabrina at Saffron City","Level cap: 43"],
+    ["Volcano Badge — Defeat Blaine at Cinnabar Island","Level cap: 47"],
+    ["Earth Badge — Defeat Giovanni at Viridian City","Level cap: 50"],
+    ["Champion Title — Defeat the Elite Four and Blue at Indigo Plateau","Level cap: 63"]
+  ]},
+  { id:"sevii", title:"Sevii Islands", items:[
+    ["Rescue Lostelle from the Hypno in Berry Forest","Three Island"],
+    ["Retrieve the Ruby from Mt. Ember and give it to Celio","Beat the two Team Rocket Grunts guarding the cave; Celio is on One Island"],
+    ["Chase down the Sapphire","Start in the Dotted Hole (Six Island), then defeat Gideon in the Team Rocket Warehouse (Five Island)"],
+    ["Give the Sapphire to Celio","Completes the Network Machine"],
+    ["Solve the Tanoby Key puzzle","Sevault Canyon, Seven Island — push the boulders with Strength"]
+  ]},
+  { id:"post", title:"Postgame Goals", items:[
+    ["Clear all four Trainer Tower modes","Seven Island. Prizes: Up-Grade, Dragon Scale, Metal Coat and King’s Rock"],
+    ["Catch/evolve all Pokémon",""]
+  ]},
+  { id:"item", title:"Item Goals", items:[
+    ["Oak’s Parcel","Viridian City Poké Mart — deliver it to Professor Oak"],
+    ["Teachy TV","Viridian City — from the old man who demonstrates catching"],
+    ["S.S. Ticket","Route 25 — from Bill, after you help him"],
+    ["Bike Voucher","Vermilion City — from the Pokémon Fan Club chairman"],
+    ["Bicycle","Cerulean City Bike Shop — trade the Bike Voucher"],
+    ["Old Rod","Vermilion City — from the Fishing Guru"],
+    ["Tea","Celadon Mansion, 1F — from the old woman; gets you past the Saffron City guards"],
+    ["Lift Key","Rocket Hideout, beneath the Celadon Game Corner — operates the elevator"],
+    ["Silph Scope","Rocket Hideout — from Giovanni"],
+    ["Poké Flute","Pokémon Tower, Lavender Town — from Mr. Fuji, after clearing the ghost with the Silph Scope"],
+    ["Card Key","Silph Co., Saffron City"],
+    ["Secret Key","Pokémon Mansion, B1F — opens the Cinnabar Gym"],
+    ["Gold Teeth","Safari Zone — return them to the Warden in Fuchsia City"],
+    ["Good Rod","Fuchsia City — from the Fishing Guru’s older brother"],
+    ["Super Rod","Route 12 — from the Fishing Guru’s younger brother"],
+    ["Itemfinder","Route 11 — Oak’s aide, once you’ve caught 30 Pokémon"],
+    ["Exp. Share","Route 15 — Oak’s aide, once you’ve caught 50 Pokémon"],
+    ["Tri-Pass","One Island — from Celio, after beating Blaine"],
+    ["Rainbow Pass","One Island — from Celio, after the Elite Four and the Ruby"]
+  ]},
+  { id:"hm", title:"HM Collection Goals", items:[
+    ["HM01 Cut","S.S. Anne — from the Captain (Cascade Badge to use it outside battle)"],
+    ["HM02 Fly","Route 16 — from the woman in the house (Thunder Badge)"],
+    ["HM03 Surf","Safari Zone — from the man in the Secret House (Soul Badge)"],
+    ["HM04 Strength","Fuchsia City — from the Safari Zone Warden, after returning his Gold Teeth (Rainbow Badge)"],
+    ["HM05 Flash","Route 2 — from Oak’s aide once you’ve caught 10 Pokémon (Boulder Badge)"],
+    ["HM06 Rock Smash","Kindle Road, One Island (Marsh Badge)"],
+    ["HM07 Waterfall","Icefall Cave, Four Island (Volcano Badge)"]
+  ]},
+  { id:"tm", title:"TM Collection Goals", items:[
+    ["TM01 Focus Punch",""],
+    ["TM02 Dragon Claw",""],
+    ["TM03 Water Pulse",""],
+    ["TM04 Calm Mind",""],
+    ["TM05 Roar",""],
+    ["TM06 Toxic",""],
+    ["TM07 Hail",""],
+    ["TM08 Bulk Up",""],
+    ["TM09 Bullet Seed",""],
+    ["TM10 Hidden Power","Only from a Pokémon with the Pickup ability"],
+    ["TM11 Sunny Day",""],
+    ["TM12 Taunt",""],
+    ["TM13 Ice Beam",""],
+    ["TM14 Blizzard",""],
+    ["TM15 Hyper Beam",""],
+    ["TM16 Light Screen",""],
+    ["TM17 Protect",""],
+    ["TM18 Rain Dance",""],
+    ["TM19 Giga Drain",""],
+    ["TM20 Safeguard",""],
+    ["TM21 Frustration",""],
+    ["TM22 SolarBeam",""],
+    ["TM23 Iron Tail",""],
+    ["TM24 Thunderbolt",""],
+    ["TM25 Thunder",""],
+    ["TM26 Earthquake",""],
+    ["TM27 Return",""],
+    ["TM28 Dig",""],
+    ["TM29 Psychic",""],
+    ["TM30 Shadow Ball",""],
+    ["TM31 Brick Break",""],
+    ["TM32 Double Team",""],
+    ["TM33 Reflect",""],
+    ["TM34 Shock Wave",""],
+    ["TM35 Flamethrower",""],
+    ["TM36 Sludge Bomb",""],
+    ["TM37 Sandstorm",""],
+    ["TM38 Fire Blast",""],
+    ["TM39 Rock Tomb",""],
+    ["TM40 Aerial Ace",""],
+    ["TM41 Torment",""],
+    ["TM42 Facade",""],
+    ["TM43 Secret Power",""],
+    ["TM44 Rest",""],
+    ["TM45 Attract",""],
+    ["TM46 Thief",""],
+    ["TM47 Steel Wing",""],
+    ["TM48 Skill Swap",""],
+    ["TM49 Snatch",""],
+    ["TM50 Overheat",""]
+  ]}
+]}
+];
+const SLUG={y:"yellow",c:"crystal",e:"emerald",lg:"leafgreen",p:"platinum",ss:"soulsilver",w:"white",b2:"black2",x:"x",or:"omegaruby",um:"ultramoon"};
+const LABEL={y:"Yellow",c:"Crystal",e:"Emerald",lg:"Leaf Green",p:"Platinum",ss:"Soul Silver",w:"White",b2:"Black 2",x:"X",or:"Omega Ruby",um:"Ultra Moon"};
+const GOALS={};GOAL_RUNS.forEach(g=>GOALS[g.id]=g);
+const TABS=[{id:"pokedex",label:"Pokédex"}].concat(RUNS.map(r=>({id:SLUG[r.id],label:LABEL[r.id],run:r.id})));
+const LS="pokemon-oak.v3",LT="pokemon-oak.tab";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kM=(r,n)=>"m|"+r+"|"+n,kG=(r,s,i)=>"g|"+r+"|"+s+"|"+i;
+let S=new Set(),ref=null,tm=null,cur="pokedex",rt=null;
+try{S=new Set(JSON.parse(localStorage.getItem(LS)||"[]"))}catch(e){}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify([...S]))}catch(e){}
+  if(ref){clearTimeout(tm);tm=setTimeout(()=>ref.set({keys:[...S]}).catch(()=>{}),600)}
+}
+function item(k,name,o,n,pill){
+  const on=S.has(k);
+  const note=n?(/^https:\/\//.test(n)?'<a href="'+esc(n)+'" target="_blank" rel="noopener">Video</a>':esc(n)):"";
+  return '<label class="item'+(on?" on":"")+'" data-s="'+esc((name+" "+o+" "+n).toLowerCase())+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?" checked":"")+'><span class="t"><span class="nm">'+esc(name)+pill+'</span>'+(o?'<span class="o">'+esc(o)+'</span>':"")+(note?'<span class="n">'+note+'</span>':"")+'</span></label>';
+}
+function pokedex(){
+  return '<div class="tools"><input type="search" id="q" placeholder="Search name, location or notes…" autocomplete="off"><label class="tg"><input type="checkbox" id="hc"> Hide caught</label><button type="button" class="danger" id="rs">Reset all progress</button></div>'+
+  '<details class="legend"><summary>Transfer protocol between runs</summary><ul><li>Export all caught Pokémon as files into a single folder.</li><li>At Level 1, with base stats, without EVs.</li><li>Preserve species and moveset (a Lv. 99 Pidgeot with Fly becomes a Lv. 1 Pidgeot with Fly).</li><li>Preserve held items only if the item exists in the next game’s database and serves an actual purpose (no Nuggets, Rare Candies, etc.).</li><li>Import into the next run and use them freely.</li></ul></details>'+
+  RUNS.map((r,i)=>'<details class="sec" data-run="'+r.id+'"'+(i?"":" open")+'><summary><span class="st">'+esc(r.title)+'</span><span class="cnt" data-pc="'+r.id+'"></span></summary>'+
+    r.mons.map(m=>item(kM(r.id,m[0]),m[0],m[1],m[2],/\(Alola\)/.test(m[0])?'<span class="pill">Regional</span>':"")).join("")+'</details>').join("")+backup();
+}
+function backup(){
+  return '<details class="sec" id="bk"><summary><span class="st">Backup progress</span></summary><div class="bkb"><p class="n">Export saves all your ticks (Pokémon and goals) to a file. Import loads that file back and replaces what is ticked now.</p><div class="bkr"><button type="button" class="btn" id="ex">Export progress</button><label class="btn" for="im">Import progress</label><input type="file" id="im" accept=".json,application/json" class="hidden"></div><p class="n" id="bs" role="status"></p></div></details>';
+}
+function goals(r){
+  const g=GOALS[r.id];
+  const head='<p class="gt">'+esc(r.title)+'</p>';
+  if(!g||!g.sections.length)return head+'<div class="empty">Goals for this run haven’t been added yet.</div>';
+  return head+g.sections.map(s=>'<details class="sec"'+(s.id==="tm"?"":" open")+'><summary><span class="st">'+esc(s.title)+'</span><span class="cnt" data-gc="'+r.id+'|'+s.id+'"></span></summary>'+
+    s.items.map((it,i)=>item(kG(r.id,s.id,i),it[0],"",it[1]||"",it[2]?'<span class="pill m">Missable</span>':"")).join("")+'</details>').join("");
+}
+function build(){
+  const nav=document.getElementById("tabs"),pn=document.getElementById("panels");
+  nav.innerHTML=TABS.map(t=>'<button type="button" role="tab" data-t="'+t.id+'"><span>'+esc(t.label)+'</span><small data-tc="'+t.id+'"></small></button>').join("");
+  pn.innerHTML=TABS.map(t=>'<section data-p="'+t.id+'" hidden>'+(t.id==="pokedex"?pokedex():goals(RUNS.find(r=>r.id===t.run)))+'</section>').join("");
+  counts();show(cur,true);
+}
+function counts(){
+  let tot=0,got=0;
+  RUNS.forEach(r=>{
+    const c=r.mons.filter(m=>S.has(kM(r.id,m[0]))).length;tot+=r.mons.length;got+=c;
+    const e=document.querySelector('[data-pc="'+r.id+'"]');if(e)e.textContent=c+" / "+r.mons.length;
+    const g=GOALS[r.id];let gt=0,gd=0;
+    if(g)g.sections.forEach(s=>{const d=s.items.filter((_,i)=>S.has(kG(r.id,s.id,i))).length;gt+=s.items.length;gd+=d;
+      const el=document.querySelector('[data-gc="'+r.id+'|'+s.id+'"]');if(el)el.textContent=d+" / "+s.items.length});
+    const t=document.querySelector('[data-tc="'+SLUG[r.id]+'"]');if(t)t.textContent=gt?gd+"/"+gt:"–";
+  });
+  document.querySelector('[data-tc="pokedex"]').textContent=got+"/"+tot;
+  document.getElementById("ob").style.width=(tot?got/tot*100:0)+"%";
+  document.getElementById("ot").textContent=got+" / "+tot+" Pokémon";
+}
+function show(id,quiet){
+  if(!TABS.some(t=>t.id===id))id="pokedex";
+  cur=id;
+  document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.t===id;b.setAttribute("aria-selected",on);if(on)b.scrollIntoView({inline:"center",block:"nearest"})});
+  document.querySelectorAll("#panels>section").forEach(p=>p.hidden=p.dataset.p!==id);
+  try{localStorage.setItem(LT,id)}catch(e){}
+  if(!quiet&&location.hash!=="#"+id)location.hash=id;
+  if(!quiet)window.scrollTo(0,0);
+}
+function filt(){
+  const t=document.getElementById("q").value.trim().toLowerCase();
+  document.querySelectorAll('[data-p="pokedex"] details.sec').forEach(d=>{
+    let v=0;d.querySelectorAll(".item").forEach(l=>{const h=t&&!l.dataset.s.includes(t);l.classList.toggle("hidden",!!h);if(!h)v++});
+    d.classList.toggle("hidden",!!t&&!v);if(t&&v)d.open=true;
+  });
+}
+document.addEventListener("change",e=>{
+  const x=e.target;
+  if(x.id==="im"){importP(x);return}
+  if(x.id==="hc"){document.querySelector('[data-p="pokedex"]').classList.toggle("hc",x.checked);return}
+  if(!x.dataset||!x.dataset.k)return;
+  x.checked?S.add(x.dataset.k):S.delete(x.dataset.k);
+  x.closest(".item").classList.toggle("on",x.checked);
+  save();counts();
+});
+document.addEventListener("input",e=>{if(e.target.id==="q")filt()});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#tabs button");if(b)return show(b.dataset.t);
+  if(e.target.closest("#ex"))return exportP();
+  const r=e.target.closest("#rs");
+  if(r){
+    if(!rt){r.textContent="Tap again to clear everything";rt=setTimeout(()=>{rt=null;r.textContent="Reset all progress"},4000);return}
+    clearTimeout(rt);rt=null;S=new Set();save();build();
+  }
+});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),true));
+const say=t=>{const e=document.getElementById("bs");if(e)e.textContent=t};
+async function exportP(){
+  const name="oak-progress-"+new Date().toISOString().slice(0,10)+".json",data=JSON.stringify({v:1,keys:[...S]});
+  let d=null;try{d=window.claude?await window.claude.use("downloads"):null}catch(e){}
+  if(d){try{await d.save({filename:name,data});say("Export saved.")}catch(e){say("Export cancelled.")}return}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();say("Export started. Check your Downloads folder.")}
+  catch(e){say("Couldn’t export on this device.")}
+}
+function importP(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(r.result),k=Array.isArray(j)?j:j.keys;
+      if(!Array.isArray(k))throw 0;
+      S=new Set(k.filter(x=>typeof x==="string"&&/^[mg]\|/.test(x)));
+      save();build();
+      const b=document.getElementById("bk");if(b)b.open=true;
+      say("Imported "+S.size+" ticks.");
+    }catch(e){say("That file isn’t a progress export. Nothing was changed.")}
+    inp.value="";
+  };
+  r.onerror=()=>say("Couldn’t read that file.");
+  r.readAsText(f);
+}
+async function sync(){
+  try{
+    const c=window.claude;if(!c)return;
+    const [db,u]=await Promise.all([c.use("db"),c.use("user")]);
+    if(!db||!u)return;
+    const id=await u.id();if(!id)return;
+    const r=db.doc("data/users/"+id+"/progress"),s=await r.get();
+    if(s.exists){S=new Set((s.data()||{}).keys||[]);try{localStorage.setItem(LS,JSON.stringify([...S]))}catch(e){}}
+    else if(S.size)await r.set({keys:[...S]});
+    ref=r;build();
+    document.getElementById("sy").textContent="Synced to your account";
+  }catch(e){}
+}
+(function(){
+  let t=location.hash.slice(1);
+  if(!t){try{t=localStorage.getItem(LT)||""}catch(e){}}
+  cur=t||"pokedex";build();sync();
+})();
+</script>
+</body>
+</html>
